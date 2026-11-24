@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" role="img" aria-labelledby="t">
+<style>
+  .ink{fill:#1f1d1a} .muted{fill:#6b665d} .grid{stroke:#e6e2da}
+  .line{stroke:#a07c00} .dot{fill:#a07c00} .fail{fill:#c4392f}
+  @media (prefers-color-scheme: dark){
+    .ink{fill:#efece4} .muted{fill:#9d988e} .grid{stroke:#262a31}
+    .line{stroke:#ebc934} .dot{fill:#ebc934} .fail{fill:#f0857a}
+  }
+  text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+</style>
+<title id="t">FinSight uptime, last 7 days: 100% up · 355 checks · 413 ms median</title>
+<text class="ink" x="56" y="30" font-size="17" font-weight="600">FinSight uptime</text>
+<text class="muted" x="56" y="50" font-size="12.5">last 7 days · 100% up · 355 checks · 413 ms median</text>
+<text class="muted" x="800" y="30" font-size="11" text-anchor="end">updated 19 Dec 12:00 UTC · checked from outside, via GitHub</text>
+<line class="grid" x1="56" x2="800" y1="216.0" y2="216.0" stroke-width="1"/>
+<text class="muted" x="48" y="220.0" font-size="10.5" text-anchor="end">0</text>
+<line class="grid" x1="56" x2="800" y1="178.0" y2="178.0" stroke-width="1"/>
+<text class="muted" x="48" y="182.0" font-size="10.5" text-anchor="end">250</text>
+<line class="grid" x1="56" x2="800" y1="140.0" y2="140.0" stroke-width="1"/>
+<text class="muted" x="48" y="144.0" font-size="10.5" text-anchor="end">500</text>
+<line class="grid" x1="56" x2="800" y1="102.0" y2="102.0" stroke-width="1"/>
+<text class="muted" x="48" y="106.0" font-size="10.5" text-anchor="end">750</text>
+<line class="grid" x1="56" x2="800" y1="64.0" y2="64.0" stroke-width="1"/>
+<text class="muted" x="48" y="68.0" font-size="10.5" text-anchor="end">1000</text>
+<text class="muted" x="48" y="56" font-size="10.5" text-anchor="end">ms</text>
+<text class="muted" x="109.1" y="238" font-size="10.5" text-anchor="middle">Sun 13</text>
+<line class="grid" x1="109.1" x2="109.1" y1="64" y2="216" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="muted" x="215.4" y="238" font-size="10.5" text-anchor="middle">Mon 14</text>
+<line class="grid" x1="215.4" x2="215.4" y1="64" y2="216" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="muted" x="321.7" y="238" font-size="10.5" text-anchor="middle">Tue 15</text>
+<line class="grid" x1="321.7" x2="321.7" y1="64" y2="216" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="muted" x="428.0" y="238" font-size="10.5" text-anchor="middle">Wed 16</text>
+<line class="grid" x1="428.0" x2="428.0" y1="64" y2="216" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="muted" x="534.2" y="238" font-size="10.5" text-anchor="middle">Thu 17</text>
+<line class="grid" x1="534.2" x2="534.2" y1="64" y2="216" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="muted" x="640.5" y="238" font-size="10.5" text-anchor="middle">Fri 18</text>
+<line class="grid" x1="640.5" x2="640.5" y1="64" y2="216" stroke-width="1" stroke-dasharray="2 4"/>
+<text class="muted" x="746.8" y="238" font-size="10.5" text-anchor="middle">Sat 19</text>
+<line class="grid" x1="746.8" x2="746.8" y1="64" y2="216" stroke-width="1" stroke-dasharray="2 4"/>
+<polyline class="line" points="58.2,145.3 60.4,151.4 62.6,156.3 64.9,162.8 67.1,160.4 69.3,156.3 71.5,160.7 73.7,148.8 75.9,156.9 78.1,153.4 80.4,147.4 82.6,162.5 84.8,148.5 87.0,156.4 89.2,156.4 91.4,132.7 93.6,155.4 95.9,161.1 98.1,161.0 100.3,156.1 102.5,162.6 104.7,154.4 106.9,161.0 109.1,158.5 110.8,161.1 111.3,155.8 113.6,162.3 115.8,157.9 118.0,161.1 120.2,161.1 122.4,147.9 124.6,162.0 126.8,153.8 129.1,155.8 131.3,156.4 133.5,156.9 135.7,161.0 137.9,150.2 140.1,133.8 142.3,162.5 144.6,154.6 146.8,156.7 149.0,147.6 151.2,156.9 153.4,148.4 155.6,161.7 157.9,153.1 160.1,131.3 162.3,148.8 164.5,134.7 166.7,159.8 168.9,156.9 169.9,158.4 171.1,153.4 173.3,147.1 175.6,147.9 177.8,162.6 180.0,161.1 182.2,152.6 184.4,162.3 186.6,161.0 188.9,148.8 191.1,158.5 193.3,147.6 195.5,147.3 197.7,153.7 199.9,161.1 202.1,154.4 204.3,149.3 206.6,153.4 208.8,162.5 211.0,145.9 213.2,145.6 215.4,159.6 217.6,132.9 219.9,147.9 222.1,147.3 224.3,161.1 226.5,156.3 228.7,152.8 230.9,148.2 233.1,134.7 235.4,155.8 236.7,155.0 237.6,157.3 239.8,143.8 242.0,155.7 244.2,145.5 246.4,126.8 248.6,148.8 250.9,122.7 253.1,145.3 255.3,119.5 257.5,160.8 259.7,150.0 261.9,145.6 264.1,162.8 266.3,151.9 268.6,147.0 270.8,159.5 273.0,145.2 275.2,123.0 277.4,141.5 279.6,155.2 281.9,148.7 284.1,142.0 286.3,151.7 288.5,138.0 290.7,140.0 292.9,145.6 295.1,151.2 297.3,159.2 299.6,145.0 301.8,139.1 304.0,152.3 306.2,156.4 308.4,135.3 310.6,148.5 312.6,136.4 312.9,135.9 315.1,150.2 317.3,137.6 319.5,157.9 321.7,141.8 323.9,147.0 326.1,148.4 328.3,153.5 330.6,154.6 332.8,155.2 335.0,144.6 337.2,129.1 339.4,157.8 341.6,153.2 343.9,142.9 346.1,155.7 348.3,149.1 350.5,145.5 352.7,147.9 354.9,158.5 357.1,152.3 359.3,148.5 361.6,153.8 363.8,125.6 366.0,154.4 368.2,148.2 370.4,118.3 372.6,162.3 374.9,156.6 377.1,146.1 379.3,159.8 381.5,161.7 383.7,154.4 385.9,120.4 388.1,145.9 390.3,161.1 392.3,145.5 392.6,157.3 394.8,148.7 397.0,129.8 399.2,162.5 401.4,164.2 403.6,136.4 405.9,157.0 408.1,153.8 410.3,129.5 412.5,162.8 414.7,161.4 416.9,160.8 419.1,130.3 421.3,156.4 423.6,161.4 425.8,133.6 428.0,154.4 430.2,162.6 432.4,162.6 434.6,156.1 436.9,163.1 439.1,161.6 441.3,147.4 443.5,160.1 445.7,134.7 447.9,148.5 450.1,132.9 452.3,162.8 454.6,126.0 456.8,145.9 459.0,121.9 461.2,155.5 461.8,158.8 463.4,125.1 465.6,156.0 467.9,154.0 470.1,140.2 472.3,152.9 474.5,156.6 476.7,162.0 478.9,143.6 481.1,142.9 483.4,140.6 485.6,116.7 487.8,156.1 490.0,162.0 492.2,149.0 494.5,125.0 496.6,142.1 498.9,146.1 501.1,161.9 503.3,161.7 505.5,141.7 507.7,145.9 509.9,162.5 510.5,135.1 512.1,156.4 514.3,156.4 516.6,156.1 518.8,156.6 521.0,155.8 523.2,159.6 525.4,135.1 527.6,151.2 529.9,145.8 532.1,162.5 534.3,160.4 536.5,145.9 537.5,153.1 538.7,145.3 540.9,133.0 543.1,162.6 545.4,135.1 547.6,158.4 549.8,160.5 552.0,160.7 554.2,153.2 556.4,159.5 558.6,157.5 560.9,162.5 563.1,145.8 564.6,132.9 565.3,156.1 567.5,153.2 569.7,147.6 571.9,152.8 574.1,138.3 576.3,150.8 578.6,125.1 580.8,151.1 583.0,146.2 585.2,149.3 587.4,156.0 589.6,124.0 591.9,148.1 594.1,155.8 596.0,138.3 596.3,150.8 598.5,156.3 600.7,156.6 602.9,141.1 605.1,151.9 607.4,126.0 609.6,160.8 611.8,133.3 614.0,134.2 616.2,145.9 617.7,159.2 618.4,161.3 620.6,160.7 622.9,150.3 625.1,161.4 627.3,148.7 629.5,147.9 631.7,147.3 633.9,156.6 634.5,146.7 636.1,147.0 638.3,150.0 640.6,147.9 642.8,150.2 645.0,131.3 647.2,163.1 649.0,150.2 649.4,157.3 651.6,160.8 653.9,142.3 656.1,151.6 658.3,154.9 660.5,156.7 662.7,108.2 664.9,160.8 667.2,133.8 669.3,161.3 671.6,159.3 673.8,156.7 674.7,136.2 676.0,162.6 678.2,121.8 680.4,156.4 682.6,161.1 684.9,157.2 687.1,148.5 689.3,117.8 691.5,158.7 693.7,147.4 695.9,147.4 698.1,161.7 700.4,158.8 702.6,156.3 704.8,117.4 705.4,159.2 707.0,154.3 709.2,145.3 711.4,161.4 713.6,145.8 715.9,147.8 718.1,161.1 720.3,147.6 722.5,162.3 724.7,147.1 726.7,136.8 726.9,162.3 729.1,145.0 731.4,136.4 733.6,158.1 735.8,137.0 738.0,157.3 740.2,159.0 742.3,146.2 742.4,160.8 744.6,158.1 746.9,160.5 749.1,136.2 751.3,162.5 753.5,156.4 755.5,159.5 755.7,160.7 757.9,154.4 760.1,151.1 762.3,157.9 764.6,154.9 766.8,161.0 769.0,155.7 771.2,142.6 773.4,134.2 775.7,134.8 777.9,162.8 780.1,134.2 780.4,154.7 782.3,145.8 784.5,155.0 786.7,150.2 788.9,156.3 791.2,130.4 793.4,161.7 795.6,156.0 797.8,151.2 800.0,155.2" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="dot" cx="58.2" cy="145.3" r="2.6"><title>465 ms at 12 Dec 12:30 UTC</title></circle>
+<circle class="dot" cx="60.4" cy="151.4" r="2.6"><title>425 ms at 12 Dec 13:00 UTC</title></circle>
+<circle class="dot" cx="62.6" cy="156.3" r="2.6"><title>393 ms at 12 Dec 13:30 UTC</title></circle>
+<circle class="dot" cx="64.9" cy="162.8" r="2.6"><title>350 ms at 12 Dec 14:00 UTC</title></circle>
+<circle class="dot" cx="67.1" cy="160.4" r="2.6"><title>366 ms at 12 Dec 14:30 UTC</title></circle>
+<circle class="dot" cx="69.3" cy="156.3" r="2.6"><title>393 ms at 12 Dec 15:00 UTC</title></circle>
+<circle class="dot" cx="71.5" cy="160.7" r="2.6"><title>364 ms at 12 Dec 15:30 UTC</title></circle>
+<circle class="dot" cx="73.7" cy="148.8" r="2.6"><title>442 ms at 12 Dec 16:00 UTC</title></circle>
+<circle class="dot" cx="75.9" cy="156.9" r="2.6"><title>389 ms at 12 Dec 16:30 UTC</title></circle>
+<circle class="dot" cx="78.1" cy="153.4" r="2.6"><title>412 ms at 12 Dec 17:00 UTC</title></circle>
+<circle class="dot" cx="80.4" cy="147.4" r="2.6"><title>451 ms at 12 Dec 17:30 UTC</title></circle>
+<circle class="dot" cx="82.6" cy="162.5" r="2.6"><title>352 ms at 12 Dec 18:00 UTC</title></circle>
+<circle class="dot" cx="84.8" cy="148.5" r="2.6"><title>444 ms at 12 Dec 18:30 UTC</title></circle>
+<circle class="dot" cx="87.0" cy="156.4" r="2.6"><title>392 ms at 12 Dec 19:00 UTC</title></circle>
+<circle class="dot" cx="89.2" cy="156.4" r="2.6"><title>392 ms at 12 Dec 19:30 UTC</title></circle>
+<circle class="dot" cx="91.4" cy="132.7" r="2.6"><title>548 ms at 12 Dec 20:00 UTC</title></circle>
+<circle class="dot" cx="93.6" cy="155.4" r="2.6"><title>399 ms at 12 Dec 20:30 UTC</title></circle>
+<circle class="dot" cx="95.9" cy="161.1" r="2.6"><title>361 ms at 12 Dec 21:00 UTC</title></circle>
+<circle class="dot" cx="98.1" cy="161.0" r="2.6"><title>362 ms at 12 Dec 21:30 UTC</title></circle>
+<circle class="dot" cx="100.3" cy="156.1" r="2.6"><title>394 ms at 12 Dec 22:00 UTC</title></circle>
+<circle class="dot" cx="102.5" cy="162.6" r="2.6"><title>351 ms at 12 Dec 22:30 UTC</title></circle>
+<circle class="dot" cx="104.7" cy="154.4" r="2.6"><title>405 ms at 12 Dec 23:00 UTC</title></circle>
+<circle class="dot" cx="106.9" cy="161.0" r="2.6"><title>362 ms at 12 Dec 23:30 UTC</title></circle>
+<circle class="dot" cx="109.1" cy="158.5" r="2.6"><title>378 ms at 13 Dec 00:00 UTC</title></circle>
+<circle class="dot" cx="110.8" cy="161.1" r="2.6"><title>361 ms at 13 Dec 00:23 UTC</title></circle>
+<circle class="dot" cx="111.3" cy="155.8" r="2.6"><title>396 ms at 13 Dec 00:30 UTC</title></circle>
+<circle class="dot" cx="113.6" cy="162.3" r="2.6"><title>353 ms at 13 Dec 01:00 UTC</title></circle>
+<circle class="dot" cx="115.8" cy="157.9" r="2.6"><title>382 ms at 13 Dec 01:30 UTC</title></circle>
+<circle class="dot" cx="118.0" cy="161.1" r="2.6"><title>361 ms at 13 Dec 02:00 UTC</title></circle>
+<circle class="dot" cx="120.2" cy="161.1" r="2.6"><title>361 ms at 13 Dec 02:30 UTC</title></circle>
+<circle class="dot" cx="122.4" cy="147.9" r="2.6"><title>448 ms at 13 Dec 03:00 UTC</title></circle>
+<circle class="dot" cx="124.6" cy="162.0" r="2.6"><title>355 ms at 13 Dec 03:30 UTC</title></circle>
+<circle class="dot" cx="126.8" cy="153.8" r="2.6"><title>409 ms at 13 Dec 04:00 UTC</title></circle>
+<circle class="dot" cx="129.1" cy="155.8" r="2.6"><title>396 ms at 13 Dec 04:30 UTC</title></circle>
+<circle class="dot" cx="131.3" cy="156.4" r="2.6"><title>392 ms at 13 Dec 05:00 UTC</title></circle>
+<circle class="dot" cx="133.5" cy="156.9" r="2.6"><title>389 ms at 13 Dec 05:30 UTC</title></circle>
+<circle class="dot" cx="135.7" cy="161.0" r="2.6"><title>362 ms at 13 Dec 06:00 UTC</title></circle>
+<circle class="dot" cx="137.9" cy="150.2" r="2.6"><title>433 ms at 13 Dec 06:30 UTC</title></circle>
+<circle class="dot" cx="140.1" cy="133.8" r="2.6"><title>541 ms at 13 Dec 07:00 UTC</title></circle>
+<circle class="dot" cx="142.3" cy="162.5" r="2.6"><title>352 ms at 13 Dec 07:30 UTC</title></circle>
+<circle class="dot" cx="144.6" cy="154.6" r="2.6"><title>404 ms at 13 Dec 08:00 UTC</title></circle>
+<circle class="dot" cx="146.8" cy="156.7" r="2.6"><title>390 ms at 13 Dec 08:30 UTC</title></circle>
+<circle class="dot" cx="149.0" cy="147.6" r="2.6"><title>450 ms at 13 Dec 09:00 UTC</title></circle>
+<circle class="dot" cx="151.2" cy="156.9" r="2.6"><title>389 ms at 13 Dec 09:30 UTC</title></circle>
+<circle class="dot" cx="153.4" cy="148.4" r="2.6"><title>445 ms at 13 Dec 10:00 UTC</title></circle>
+<circle class="dot" cx="155.6" cy="161.7" r="2.6"><title>357 ms at 13 Dec 10:30 UTC</title></circle>
+<circle class="dot" cx="157.9" cy="153.1" r="2.6"><title>414 ms at 13 Dec 11:00 UTC</title></circle>
+<circle class="dot" cx="160.1" cy="131.3" r="2.6"><title>557 ms at 13 Dec 11:30 UTC</title></circle>
+<circle class="dot" cx="162.3" cy="148.8" r="2.6"><title>442 ms at 13 Dec 12:00 UTC</title></circle>
+<circle class="dot" cx="164.5" cy="134.7" r="2.6"><title>535 ms at 13 Dec 12:30 UTC</title></circle>
+<circle class="dot" cx="166.7" cy="159.8" r="2.6"><title>370 ms at 13 Dec 13:00 UTC</title></circle>
+<circle class="dot" cx="168.9" cy="156.9" r="2.6"><title>389 ms at 13 Dec 13:30 UTC</title></circle>
+<circle class="dot" cx="169.9" cy="158.4" r="2.6"><title>379 ms at 13 Dec 13:43 UTC</title></circle>
+<circle class="dot" cx="171.1" cy="153.4" r="2.6"><title>412 ms at 13 Dec 14:00 UTC</title></circle>
+<circle class="dot" cx="173.3" cy="147.1" r="2.6"><title>453 ms at 13 Dec 14:30 UTC</title></circle>
+<circle class="dot" cx="175.6" cy="147.9" r="2.6"><title>448 ms at 13 Dec 15:00 UTC</title></circle>
+<circle class="dot" cx="177.8" cy="162.6" r="2.6"><title>351 ms at 13 Dec 15:30 UTC</title></circle>
+<circle class="dot" cx="180.0" cy="161.1" r="2.6"><title>361 ms at 13 Dec 16:00 UTC</title></circle>
+<circle class="dot" cx="182.2" cy="152.6" r="2.6"><title>417 ms at 13 Dec 16:30 UTC</title></circle>
+<circle class="dot" cx="184.4" cy="162.3" r="2.6"><title>353 ms at 13 Dec 17:00 UTC</title></circle>
+<circle class="dot" cx="186.6" cy="161.0" r="2.6"><title>362 ms at 13 Dec 17:30 UTC</title></circle>
+<circle class="dot" cx="188.9" cy="148.8" r="2.6"><title>442 ms at 13 Dec 18:00 UTC</title></circle>
+<circle class="dot" cx="191.1" cy="158.5" r="2.6"><title>378 ms at 13 Dec 18:30 UTC</title></circle>
+<circle class="dot" cx="193.3" cy="147.6" r="2.6"><title>450 ms at 13 Dec 19:00 UTC</title></circle>
+<circle class="dot" cx="195.5" cy="147.3" r="2.6"><title>452 ms at 13 Dec 19:30 UTC</title></circle>
+<circle class="dot" cx="197.7" cy="153.7" r="2.6"><title>410 ms at 13 Dec 20:00 UTC</title></circle>
+<circle class="dot" cx="199.9" cy="161.1" r="2.6"><title>361 ms at 13 Dec 20:30 UTC</title></circle>
+<circle class="dot" cx="202.1" cy="154.4" r="2.6"><title>405 ms at 13 Dec 21:00 UTC</title></circle>
+<circle class="dot" cx="204.3" cy="149.3" r="2.6"><title>439 ms at 13 Dec 21:30 UTC</title></circle>
+<circle class="dot" cx="206.6" cy="153.4" r="2.6"><title>412 ms at 13 Dec 22:00 UTC</title></circle>
+<circle class="dot" cx="208.8" cy="162.5" r="2.6"><title>352 ms at 13 Dec 22:30 UTC</title></circle>
+<circle class="dot" cx="211.0" cy="145.9" r="2.6"><title>461 ms at 13 Dec 23:00 UTC</title></circle>
+<circle class="dot" cx="213.2" cy="145.6" r="2.6"><title>463 ms at 13 Dec 23:30 UTC</title></circle>
+<circle class="dot" cx="215.4" cy="159.6" r="2.6"><title>371 ms at 14 Dec 00:00 UTC</title></circle>
+<circle class="dot" cx="217.6" cy="132.9" r="2.6"><title>547 ms at 14 Dec 00:30 UTC</title></circle>
+<circle class="dot" cx="219.9" cy="147.9" r="2.6"><title>448 ms at 14 Dec 01:00 UTC</title></circle>
+<circle class="dot" cx="222.1" cy="147.3" r="2.6"><title>452 ms at 14 Dec 01:30 UTC</title></circle>
+<circle class="dot" cx="224.3" cy="161.1" r="2.6"><title>361 ms at 14 Dec 02:00 UTC</title></circle>
+<circle class="dot" cx="226.5" cy="156.3" r="2.6"><title>393 ms at 14 Dec 02:30 UTC</title></circle>
+<circle class="dot" cx="228.7" cy="152.8" r="2.6"><title>416 ms at 14 Dec 03:00 UTC</title></circle>
+<circle class="dot" cx="230.9" cy="148.2" r="2.6"><title>446 ms at 14 Dec 03:30 UTC</title></circle>
+<circle class="dot" cx="233.1" cy="134.7" r="2.6"><title>535 ms at 14 Dec 04:00 UTC</title></circle>
+<circle class="dot" cx="235.4" cy="155.8" r="2.6"><title>396 ms at 14 Dec 04:30 UTC</title></circle>
+<circle class="dot" cx="236.7" cy="155.0" r="2.6"><title>401 ms at 14 Dec 04:48 UTC</title></circle>
+<circle class="dot" cx="237.6" cy="157.3" r="2.6"><title>386 ms at 14 Dec 05:00 UTC</title></circle>
+<circle class="dot" cx="239.8" cy="143.8" r="2.6"><title>475 ms at 14 Dec 05:30 UTC</title></circle>
+<circle class="dot" cx="242.0" cy="155.7" r="2.6"><title>397 ms at 14 Dec 06:00 UTC</title></circle>
+<circle class="dot" cx="244.2" cy="145.5" r="2.6"><title>464 ms at 14 Dec 06:30 UTC</title></circle>
+<circle class="dot" cx="246.4" cy="126.8" r="2.6"><title>587 ms at 14 Dec 07:00 UTC</title></circle>
+<circle class="dot" cx="248.6" cy="148.8" r="2.6"><title>442 ms at 14 Dec 07:30 UTC</title></circle>
+<circle class="dot" cx="250.9" cy="122.7" r="2.6"><title>614 ms at 14 Dec 08:00 UTC</title></circle>
+<circle class="dot" cx="253.1" cy="145.3" r="2.6"><title>465 ms at 14 Dec 08:30 UTC</title></circle>
+<circle class="dot" cx="255.3" cy="119.5" r="2.6"><title>635 ms at 14 Dec 09:00 UTC</title></circle>
+<circle class="dot" cx="257.5" cy="160.8" r="2.6"><title>363 ms at 14 Dec 09:30 UTC</title></circle>
+<circle class="dot" cx="259.7" cy="150.0" r="2.6"><title>434 ms at 14 Dec 10:00 UTC</title></circle>
+<circle class="dot" cx="261.9" cy="145.6" r="2.6"><title>463 ms at 14 Dec 10:30 UTC</title></circle>
+<circle class="dot" cx="264.1" cy="162.8" r="2.6"><title>350 ms at 14 Dec 11:00 UTC</title></circle>
+<circle class="dot" cx="266.3" cy="151.9" r="2.6"><title>422 ms at 14 Dec 11:30 UTC</title></circle>
+<circle class="dot" cx="268.6" cy="147.0" r="2.6"><title>454 ms at 14 Dec 12:00 UTC</title></circle>
+<circle class="dot" cx="270.8" cy="159.5" r="2.6"><title>372 ms at 14 Dec 12:30 UTC</title></circle>
+<circle class="dot" cx="273.0" cy="145.2" r="2.6"><title>466 ms at 14 Dec 13:00 UTC</title></circle>
+<circle class="dot" cx="275.2" cy="123.0" r="2.6"><title>612 ms at 14 Dec 13:30 UTC</title></circle>
+<circle class="dot" cx="277.4" cy="141.5" r="2.6"><title>490 ms at 14 Dec 14:00 UTC</title></circle>
+<circle class="dot" cx="279.6" cy="155.2" r="2.6"><title>400 ms at 14 Dec 14:30 UTC</title></circle>
+<circle class="dot" cx="281.9" cy="148.7" r="2.6"><title>443 ms at 14 Dec 15:00 UTC</title></circle>
+<circle class="dot" cx="284.1" cy="142.0" r="2.6"><title>487 ms at 14 Dec 15:30 UTC</title></circle>
+<circle class="dot" cx="286.3" cy="151.7" r="2.6"><title>423 ms at 14 Dec 16:00 UTC</title></circle>
+<circle class="dot" cx="288.5" cy="138.0" r="2.6"><title>513 ms at 14 Dec 16:30 UTC</title></circle>
+<circle class="dot" cx="290.7" cy="140.0" r="2.6"><title>500 ms at 14 Dec 17:00 UTC</title></circle>
+<circle class="dot" cx="292.9" cy="145.6" r="2.6"><title>463 ms at 14 Dec 17:30 UTC</title></circle>
+<circle class="dot" cx="295.1" cy="151.2" r="2.6"><title>426 ms at 14 Dec 18:00 UTC</title></circle>
+<circle class="dot" cx="297.3" cy="159.2" r="2.6"><title>374 ms at 14 Dec 18:30 UTC</title></circle>
+<circle class="dot" cx="299.6" cy="145.0" r="2.6"><title>467 ms at 14 Dec 19:00 UTC</title></circle>
+<circle class="dot" cx="301.8" cy="139.1" r="2.6"><title>506 ms at 14 Dec 19:30 UTC</title></circle>
+<circle class="dot" cx="304.0" cy="152.3" r="2.6"><title>419 ms at 14 Dec 20:00 UTC</title></circle>
+<circle class="dot" cx="306.2" cy="156.4" r="2.6"><title>392 ms at 14 Dec 20:30 UTC</title></circle>
+<circle class="dot" cx="308.4" cy="135.3" r="2.6"><title>531 ms at 14 Dec 21:00 UTC</title></circle>
+<circle class="dot" cx="310.6" cy="148.5" r="2.6"><title>444 ms at 14 Dec 21:30 UTC</title></circle>
+<circle class="dot" cx="312.6" cy="136.4" r="2.6"><title>524 ms at 14 Dec 21:57 UTC</title></circle>
+<circle class="dot" cx="312.9" cy="135.9" r="2.6"><title>527 ms at 14 Dec 22:00 UTC</title></circle>
+<circle class="dot" cx="315.1" cy="150.2" r="2.6"><title>433 ms at 14 Dec 22:30 UTC</title></circle>
+<circle class="dot" cx="317.3" cy="137.6" r="2.6"><title>516 ms at 14 Dec 23:00 UTC</title></circle>
+<circle class="dot" cx="319.5" cy="157.9" r="2.6"><title>382 ms at 14 Dec 23:30 UTC</title></circle>
+<circle class="dot" cx="321.7" cy="141.8" r="2.6"><title>488 ms at 15 Dec 00:00 UTC</title></circle>
+<circle class="dot" cx="323.9" cy="147.0" r="2.6"><title>454 ms at 15 Dec 00:30 UTC</title></circle>
+<circle class="dot" cx="326.1" cy="148.4" r="2.6"><title>445 ms at 15 Dec 01:00 UTC</title></circle>
+<circle class="dot" cx="328.3" cy="153.5" r="2.6"><title>411 ms at 15 Dec 01:30 UTC</title></circle>
+<circle class="dot" cx="330.6" cy="154.6" r="2.6"><title>404 ms at 15 Dec 02:00 UTC</title></circle>
+<circle class="dot" cx="332.8" cy="155.2" r="2.6"><title>400 ms at 15 Dec 02:30 UTC</title></circle>
+<circle class="dot" cx="335.0" cy="144.6" r="2.6"><title>470 ms at 15 Dec 03:00 UTC</title></circle>
+<circle class="dot" cx="337.2" cy="129.1" r="2.6"><title>572 ms at 15 Dec 03:30 UTC</title></circle>
+<circle class="dot" cx="339.4" cy="157.8" r="2.6"><title>383 ms at 15 Dec 04:00 UTC</title></circle>
+<circle class="dot" cx="341.6" cy="153.2" r="2.6"><title>413 ms at 15 Dec 04:30 UTC</title></circle>
+<circle class="dot" cx="343.9" cy="142.9" r="2.6"><title>481 ms at 15 Dec 05:00 UTC</title></circle>
+<circle class="dot" cx="346.1" cy="155.7" r="2.6"><title>397 ms at 15 Dec 05:30 UTC</title></circle>
+<circle class="dot" cx="348.3" cy="149.1" r="2.6"><title>440 ms at 15 Dec 06:00 UTC</title></circle>
+<circle class="dot" cx="350.5" cy="145.5" r="2.6"><title>464 ms at 15 Dec 06:30 UTC</title></circle>
+<circle class="dot" cx="352.7" cy="147.9" r="2.6"><title>448 ms at 15 Dec 07:00 UTC</title></circle>
+<circle class="dot" cx="354.9" cy="158.5" r="2.6"><title>378 ms at 15 Dec 07:30 UTC</title></circle>
+<circle class="dot" cx="357.1" cy="152.3" r="2.6"><title>419 ms at 15 Dec 08:00 UTC</title></circle>
+<circle class="dot" cx="359.3" cy="148.5" r="2.6"><title>444 ms at 15 Dec 08:30 UTC</title></circle>
+<circle class="dot" cx="361.6" cy="153.8" r="2.6"><title>409 ms at 15 Dec 09:00 UTC</title></circle>
+<circle class="dot" cx="363.8" cy="125.6" r="2.6"><title>595 ms at 15 Dec 09:30 UTC</title></circle>
+<circle class="dot" cx="366.0" cy="154.4" r="2.6"><title>405 ms at 15 Dec 10:00 UTC</title></circle>
+<circle class="dot" cx="368.2" cy="148.2" r="2.6"><title>446 ms at 15 Dec 10:30 UTC</title></circle>
+<circle class="dot" cx="370.4" cy="118.3" r="2.6"><title>643 ms at 15 Dec 11:00 UTC</title></circle>
+<circle class="dot" cx="372.6" cy="162.3" r="2.6"><title>353 ms at 15 Dec 11:30 UTC</title></circle>
+<circle class="dot" cx="374.9" cy="156.6" r="2.6"><title>391 ms at 15 Dec 12:00 UTC</title></circle>
+<circle class="dot" cx="377.1" cy="146.1" r="2.6"><title>460 ms at 15 Dec 12:30 UTC</title></circle>
+<circle class="dot" cx="379.3" cy="159.8" r="2.6"><title>370 ms at 15 Dec 13:00 UTC</title></circle>
+<circle class="dot" cx="381.5" cy="161.7" r="2.6"><title>357 ms at 15 Dec 13:30 UTC</title></circle>
+<circle class="dot" cx="383.7" cy="154.4" r="2.6"><title>405 ms at 15 Dec 14:00 UTC</title></circle>
+<circle class="dot" cx="385.9" cy="120.4" r="2.6"><title>629 ms at 15 Dec 14:30 UTC</title></circle>
+<circle class="dot" cx="388.1" cy="145.9" r="2.6"><title>461 ms at 15 Dec 15:00 UTC</title></circle>
+<circle class="dot" cx="390.3" cy="161.1" r="2.6"><title>361 ms at 15 Dec 15:30 UTC</title></circle>
+<circle class="dot" cx="392.3" cy="145.5" r="2.6"><title>464 ms at 15 Dec 15:57 UTC</title></circle>
+<circle class="dot" cx="392.6" cy="157.3" r="2.6"><title>386 ms at 15 Dec 16:00 UTC</title></circle>
+<circle class="dot" cx="394.8" cy="148.7" r="2.6"><title>443 ms at 15 Dec 16:30 UTC</title></circle>
+<circle class="dot" cx="397.0" cy="129.8" r="2.6"><title>567 ms at 15 Dec 17:00 UTC</title></circle>
+<circle class="dot" cx="399.2" cy="162.5" r="2.6"><title>352 ms at 15 Dec 17:30 UTC</title></circle>
+<circle class="dot" cx="401.4" cy="164.2" r="2.6"><title>341 ms at 15 Dec 18:00 UTC</title></circle>
+<circle class="dot" cx="403.6" cy="136.4" r="2.6"><title>524 ms at 15 Dec 18:30 UTC</title></circle>
+<circle class="dot" cx="405.9" cy="157.0" r="2.6"><title>388 ms at 15 Dec 19:00 UTC</title></circle>
+<circle class="dot" cx="408.1" cy="153.8" r="2.6"><title>409 ms at 15 Dec 19:30 UTC</title></circle>
+<circle class="dot" cx="410.3" cy="129.5" r="2.6"><title>569 ms at 15 Dec 20:00 UTC</title></circle>
+<circle class="dot" cx="412.5" cy="162.8" r="2.6"><title>350 ms at 15 Dec 20:30 UTC</title></circle>
+<circle class="dot" cx="414.7" cy="161.4" r="2.6"><title>359 ms at 15 Dec 21:00 UTC</title></circle>
+<circle class="dot" cx="416.9" cy="160.8" r="2.6"><title>363 ms at 15 Dec 21:30 UTC</title></circle>
+<circle class="dot" cx="419.1" cy="130.3" r="2.6"><title>564 ms at 15 Dec 22:00 UTC</title></circle>
+<circle class="dot" cx="421.3" cy="156.4" r="2.6"><title>392 ms at 15 Dec 22:30 UTC</title></circle>
+<circle class="dot" cx="423.6" cy="161.4" r="2.6"><title>359 ms at 15 Dec 23:00 UTC</title></circle>
+<circle class="dot" cx="425.8" cy="133.6" r="2.6"><title>542 ms at 15 Dec 23:30 UTC</title></circle>
+<circle class="dot" cx="428.0" cy="154.4" r="2.6"><title>405 ms at 16 Dec 00:00 UTC</title></circle>
+<circle class="dot" cx="430.2" cy="162.6" r="2.6"><title>351 ms at 16 Dec 00:30 UTC</title></circle>
+<circle class="dot" cx="432.4" cy="162.6" r="2.6"><title>351 ms at 16 Dec 01:00 UTC</title></circle>
+<circle class="dot" cx="434.6" cy="156.1" r="2.6"><title>394 ms at 16 Dec 01:30 UTC</title></circle>
+<circle class="dot" cx="436.9" cy="163.1" r="2.6"><title>348 ms at 16 Dec 02:00 UTC</title></circle>
+<circle class="dot" cx="439.1" cy="161.6" r="2.6"><title>358 ms at 16 Dec 02:30 UTC</title></circle>
+<circle class="dot" cx="441.3" cy="147.4" r="2.6"><title>451 ms at 16 Dec 03:00 UTC</title></circle>
+<circle class="dot" cx="443.5" cy="160.1" r="2.6"><title>368 ms at 16 Dec 03:30 UTC</title></circle>
+<circle class="dot" cx="445.7" cy="134.7" r="2.6"><title>535 ms at 16 Dec 04:00 UTC</title></circle>
+<circle class="dot" cx="447.9" cy="148.5" r="2.6"><title>444 ms at 16 Dec 04:30 UTC</title></circle>
+<circle class="dot" cx="450.1" cy="132.9" r="2.6"><title>547 ms at 16 Dec 05:00 UTC</title></circle>
+<circle class="dot" cx="452.3" cy="162.8" r="2.6"><title>350 ms at 16 Dec 05:30 UTC</title></circle>
+<circle class="dot" cx="454.6" cy="126.0" r="2.6"><title>592 ms at 16 Dec 06:00 UTC</title></circle>
+<circle class="dot" cx="456.8" cy="145.9" r="2.6"><title>461 ms at 16 Dec 06:30 UTC</title></circle>
+<circle class="dot" cx="459.0" cy="121.9" r="2.6"><title>619 ms at 16 Dec 07:00 UTC</title></circle>
+<circle class="dot" cx="461.2" cy="155.5" r="2.6"><title>398 ms at 16 Dec 07:30 UTC</title></circle>
+<circle class="dot" cx="461.8" cy="158.8" r="2.6"><title>376 ms at 16 Dec 07:38 UTC</title></circle>
+<circle class="dot" cx="463.4" cy="125.1" r="2.6"><title>598 ms at 16 Dec 08:00 UTC</title></circle>
+<circle class="dot" cx="465.6" cy="156.0" r="2.6"><title>395 ms at 16 Dec 08:30 UTC</title></circle>
+<circle class="dot" cx="467.9" cy="154.0" r="2.6"><title>408 ms at 16 Dec 09:00 UTC</title></circle>
+<circle class="dot" cx="470.1" cy="140.2" r="2.6"><title>499 ms at 16 Dec 09:30 UTC</title></circle>
+<circle class="dot" cx="472.3" cy="152.9" r="2.6"><title>415 ms at 16 Dec 10:00 UTC</title></circle>
+<circle class="dot" cx="474.5" cy="156.6" r="2.6"><title>391 ms at 16 Dec 10:30 UTC</title></circle>
+<circle class="dot" cx="476.7" cy="162.0" r="2.6"><title>355 ms at 16 Dec 11:00 UTC</title></circle>
+<circle class="dot" cx="478.9" cy="143.6" r="2.6"><title>476 ms at 16 Dec 11:30 UTC</title></circle>
+<circle class="dot" cx="481.1" cy="142.9" r="2.6"><title>481 ms at 16 Dec 12:00 UTC</title></circle>
+<circle class="dot" cx="483.4" cy="140.6" r="2.6"><title>496 ms at 16 Dec 12:30 UTC</title></circle>
+<circle class="dot" cx="485.6" cy="116.7" r="2.6"><title>653 ms at 16 Dec 13:00 UTC</title></circle>
+<circle class="dot" cx="487.8" cy="156.1" r="2.6"><title>394 ms at 16 Dec 13:30 UTC</title></circle>
+<circle class="dot" cx="490.0" cy="162.0" r="2.6"><title>355 ms at 16 Dec 14:00 UTC</title></circle>
+<circle class="dot" cx="492.2" cy="149.0" r="2.6"><title>441 ms at 16 Dec 14:30 UTC</title></circle>
+<circle class="dot" cx="494.5" cy="125.0" r="2.6"><title>599 ms at 16 Dec 15:00 UTC</title></circle>
+<circle class="dot" cx="496.6" cy="142.1" r="2.6"><title>486 ms at 16 Dec 15:30 UTC</title></circle>
+<circle class="dot" cx="498.9" cy="146.1" r="2.6"><title>460 ms at 16 Dec 16:00 UTC</title></circle>
+<circle class="dot" cx="501.1" cy="161.9" r="2.6"><title>356 ms at 16 Dec 16:30 UTC</title></circle>
+<circle class="dot" cx="503.3" cy="161.7" r="2.6"><title>357 ms at 16 Dec 17:00 UTC</title></circle>
+<circle class="dot" cx="505.5" cy="141.7" r="2.6"><title>489 ms at 16 Dec 17:30 UTC</title></circle>
+<circle class="dot" cx="507.7" cy="145.9" r="2.6"><title>461 ms at 16 Dec 18:00 UTC</title></circle>
+<circle class="dot" cx="509.9" cy="162.5" r="2.6"><title>352 ms at 16 Dec 18:30 UTC</title></circle>
+<circle class="dot" cx="510.5" cy="135.1" r="2.6"><title>532 ms at 16 Dec 18:37 UTC</title></circle>
+<circle class="dot" cx="512.1" cy="156.4" r="2.6"><title>392 ms at 16 Dec 19:00 UTC</title></circle>
+<circle class="dot" cx="514.3" cy="156.4" r="2.6"><title>392 ms at 16 Dec 19:30 UTC</title></circle>
+<circle class="dot" cx="516.6" cy="156.1" r="2.6"><title>394 ms at 16 Dec 20:00 UTC</title></circle>
+<circle class="dot" cx="518.8" cy="156.6" r="2.6"><title>391 ms at 16 Dec 20:30 UTC</title></circle>
+<circle class="dot" cx="521.0" cy="155.8" r="2.6"><title>396 ms at 16 Dec 21:00 UTC</title></circle>
+<circle class="dot" cx="523.2" cy="159.6" r="2.6"><title>371 ms at 16 Dec 21:30 UTC</title></circle>
+<circle class="dot" cx="525.4" cy="135.1" r="2.6"><title>532 ms at 16 Dec 22:00 UTC</title></circle>
+<circle class="dot" cx="527.6" cy="151.2" r="2.6"><title>426 ms at 16 Dec 22:30 UTC</title></circle>
+<circle class="dot" cx="529.9" cy="145.8" r="2.6"><title>462 ms at 16 Dec 23:00 UTC</title></circle>
+<circle class="dot" cx="532.1" cy="162.5" r="2.6"><title>352 ms at 16 Dec 23:30 UTC</title></circle>
+<circle class="dot" cx="534.3" cy="160.4" r="2.6"><title>366 ms at 17 Dec 00:00 UTC</title></circle>
+<circle class="dot" cx="536.5" cy="145.9" r="2.6"><title>461 ms at 17 Dec 00:30 UTC</title></circle>
+<circle class="dot" cx="537.5" cy="153.1" r="2.6"><title>414 ms at 17 Dec 00:43 UTC</title></circle>
+<circle class="dot" cx="538.7" cy="145.3" r="2.6"><title>465 ms at 17 Dec 01:00 UTC</title></circle>
+<circle class="dot" cx="540.9" cy="133.0" r="2.6"><title>546 ms at 17 Dec 01:30 UTC</title></circle>
+<circle class="dot" cx="543.1" cy="162.6" r="2.6"><title>351 ms at 17 Dec 02:00 UTC</title></circle>
+<circle class="dot" cx="545.4" cy="135.1" r="2.6"><title>532 ms at 17 Dec 02:30 UTC</title></circle>
+<circle class="dot" cx="547.6" cy="158.4" r="2.6"><title>379 ms at 17 Dec 03:00 UTC</title></circle>
+<circle class="dot" cx="549.8" cy="160.5" r="2.6"><title>365 ms at 17 Dec 03:30 UTC</title></circle>
+<circle class="dot" cx="552.0" cy="160.7" r="2.6"><title>364 ms at 17 Dec 04:00 UTC</title></circle>
+<circle class="dot" cx="554.2" cy="153.2" r="2.6"><title>413 ms at 17 Dec 04:30 UTC</title></circle>
+<circle class="dot" cx="556.4" cy="159.5" r="2.6"><title>372 ms at 17 Dec 05:00 UTC</title></circle>
+<circle class="dot" cx="558.6" cy="157.5" r="2.6"><title>385 ms at 17 Dec 05:30 UTC</title></circle>
+<circle class="dot" cx="560.9" cy="162.5" r="2.6"><title>352 ms at 17 Dec 06:00 UTC</title></circle>
+<circle class="dot" cx="563.1" cy="145.8" r="2.6"><title>462 ms at 17 Dec 06:30 UTC</title></circle>
+<circle class="dot" cx="564.6" cy="132.9" r="2.6"><title>547 ms at 17 Dec 06:50 UTC</title></circle>
+<circle class="dot" cx="565.3" cy="156.1" r="2.6"><title>394 ms at 17 Dec 07:00 UTC</title></circle>
+<circle class="dot" cx="567.5" cy="153.2" r="2.6"><title>413 ms at 17 Dec 07:30 UTC</title></circle>
+<circle class="dot" cx="569.7" cy="147.6" r="2.6"><title>450 ms at 17 Dec 08:00 UTC</title></circle>
+<circle class="dot" cx="571.9" cy="152.8" r="2.6"><title>416 ms at 17 Dec 08:30 UTC</title></circle>
+<circle class="dot" cx="574.1" cy="138.3" r="2.6"><title>511 ms at 17 Dec 09:00 UTC</title></circle>
+<circle class="dot" cx="576.3" cy="150.8" r="2.6"><title>429 ms at 17 Dec 09:30 UTC</title></circle>
+<circle class="dot" cx="578.6" cy="125.1" r="2.6"><title>598 ms at 17 Dec 10:00 UTC</title></circle>
+<circle class="dot" cx="580.8" cy="151.1" r="2.6"><title>427 ms at 17 Dec 10:30 UTC</title></circle>
+<circle class="dot" cx="583.0" cy="146.2" r="2.6"><title>459 ms at 17 Dec 11:00 UTC</title></circle>
+<circle class="dot" cx="585.2" cy="149.3" r="2.6"><title>439 ms at 17 Dec 11:30 UTC</title></circle>
+<circle class="dot" cx="587.4" cy="156.0" r="2.6"><title>395 ms at 17 Dec 12:00 UTC</title></circle>
+<circle class="dot" cx="589.6" cy="124.0" r="2.6"><title>605 ms at 17 Dec 12:30 UTC</title></circle>
+<circle class="dot" cx="591.9" cy="148.1" r="2.6"><title>447 ms at 17 Dec 13:00 UTC</title></circle>
+<circle class="dot" cx="594.1" cy="155.8" r="2.6"><title>396 ms at 17 Dec 13:30 UTC</title></circle>
+<circle class="dot" cx="596.0" cy="138.3" r="2.6"><title>511 ms at 17 Dec 13:56 UTC</title></circle>
+<circle class="dot" cx="596.3" cy="150.8" r="2.6"><title>429 ms at 17 Dec 14:00 UTC</title></circle>
+<circle class="dot" cx="598.5" cy="156.3" r="2.6"><title>393 ms at 17 Dec 14:30 UTC</title></circle>
+<circle class="dot" cx="600.7" cy="156.6" r="2.6"><title>391 ms at 17 Dec 15:00 UTC</title></circle>
+<circle class="dot" cx="602.9" cy="141.1" r="2.6"><title>493 ms at 17 Dec 15:30 UTC</title></circle>
+<circle class="dot" cx="605.1" cy="151.9" r="2.6"><title>422 ms at 17 Dec 16:00 UTC</title></circle>
+<circle class="dot" cx="607.4" cy="126.0" r="2.6"><title>592 ms at 17 Dec 16:30 UTC</title></circle>
+<circle class="dot" cx="609.6" cy="160.8" r="2.6"><title>363 ms at 17 Dec 17:00 UTC</title></circle>
+<circle class="dot" cx="611.8" cy="133.3" r="2.6"><title>544 ms at 17 Dec 17:30 UTC</title></circle>
+<circle class="dot" cx="614.0" cy="134.2" r="2.6"><title>538 ms at 17 Dec 18:00 UTC</title></circle>
+<circle class="dot" cx="616.2" cy="145.9" r="2.6"><title>461 ms at 17 Dec 18:30 UTC</title></circle>
+<circle class="dot" cx="617.7" cy="159.2" r="2.6"><title>374 ms at 17 Dec 18:51 UTC</title></circle>
+<circle class="dot" cx="618.4" cy="161.3" r="2.6"><title>360 ms at 17 Dec 19:00 UTC</title></circle>
+<circle class="dot" cx="620.6" cy="160.7" r="2.6"><title>364 ms at 17 Dec 19:30 UTC</title></circle>
+<circle class="dot" cx="622.9" cy="150.3" r="2.6"><title>432 ms at 17 Dec 20:00 UTC</title></circle>
+<circle class="dot" cx="625.1" cy="161.4" r="2.6"><title>359 ms at 17 Dec 20:30 UTC</title></circle>
+<circle class="dot" cx="627.3" cy="148.7" r="2.6"><title>443 ms at 17 Dec 21:00 UTC</title></circle>
+<circle class="dot" cx="629.5" cy="147.9" r="2.6"><title>448 ms at 17 Dec 21:30 UTC</title></circle>
+<circle class="dot" cx="631.7" cy="147.3" r="2.6"><title>452 ms at 17 Dec 22:00 UTC</title></circle>
+<circle class="dot" cx="633.9" cy="156.6" r="2.6"><title>391 ms at 17 Dec 22:30 UTC</title></circle>
+<circle class="dot" cx="634.5" cy="146.7" r="2.6"><title>456 ms at 17 Dec 22:38 UTC</title></circle>
+<circle class="dot" cx="636.1" cy="147.0" r="2.6"><title>454 ms at 17 Dec 23:00 UTC</title></circle>
+<circle class="dot" cx="638.3" cy="150.0" r="2.6"><title>434 ms at 17 Dec 23:30 UTC</title></circle>
+<circle class="dot" cx="640.6" cy="147.9" r="2.6"><title>448 ms at 18 Dec 00:00 UTC</title></circle>
+<circle class="dot" cx="642.8" cy="150.2" r="2.6"><title>433 ms at 18 Dec 00:30 UTC</title></circle>
+<circle class="dot" cx="645.0" cy="131.3" r="2.6"><title>557 ms at 18 Dec 01:00 UTC</title></circle>
+<circle class="dot" cx="647.2" cy="163.1" r="2.6"><title>348 ms at 18 Dec 01:30 UTC</title></circle>
+<circle class="dot" cx="649.0" cy="150.2" r="2.6"><title>433 ms at 18 Dec 01:55 UTC</title></circle>
+<circle class="dot" cx="649.4" cy="157.3" r="2.6"><title>386 ms at 18 Dec 02:00 UTC</title></circle>
+<circle class="dot" cx="651.6" cy="160.8" r="2.6"><title>363 ms at 18 Dec 02:30 UTC</title></circle>
+<circle class="dot" cx="653.9" cy="142.3" r="2.6"><title>485 ms at 18 Dec 03:00 UTC</title></circle>
+<circle class="dot" cx="656.1" cy="151.6" r="2.6"><title>424 ms at 18 Dec 03:30 UTC</title></circle>
+<circle class="dot" cx="658.3" cy="154.9" r="2.6"><title>402 ms at 18 Dec 04:00 UTC</title></circle>
+<circle class="dot" cx="660.5" cy="156.7" r="2.6"><title>390 ms at 18 Dec 04:30 UTC</title></circle>
+<circle class="dot" cx="662.7" cy="108.2" r="2.6"><title>709 ms at 18 Dec 05:00 UTC</title></circle>
+<circle class="dot" cx="664.9" cy="160.8" r="2.6"><title>363 ms at 18 Dec 05:30 UTC</title></circle>
+<circle class="dot" cx="667.2" cy="133.8" r="2.6"><title>541 ms at 18 Dec 06:00 UTC</title></circle>
+<circle class="dot" cx="669.3" cy="161.3" r="2.6"><title>360 ms at 18 Dec 06:30 UTC</title></circle>
+<circle class="dot" cx="671.6" cy="159.3" r="2.6"><title>373 ms at 18 Dec 07:00 UTC</title></circle>
+<circle class="dot" cx="673.8" cy="156.7" r="2.6"><title>390 ms at 18 Dec 07:30 UTC</title></circle>
+<circle class="dot" cx="674.7" cy="136.2" r="2.6"><title>525 ms at 18 Dec 07:42 UTC</title></circle>
+<circle class="dot" cx="676.0" cy="162.6" r="2.6"><title>351 ms at 18 Dec 08:00 UTC</title></circle>
+<circle class="dot" cx="678.2" cy="121.8" r="2.6"><title>620 ms at 18 Dec 08:30 UTC</title></circle>
+<circle class="dot" cx="680.4" cy="156.4" r="2.6"><title>392 ms at 18 Dec 09:00 UTC</title></circle>
+<circle class="dot" cx="682.6" cy="161.1" r="2.6"><title>361 ms at 18 Dec 09:30 UTC</title></circle>
+<circle class="dot" cx="684.9" cy="157.2" r="2.6"><title>387 ms at 18 Dec 10:00 UTC</title></circle>
+<circle class="dot" cx="687.1" cy="148.5" r="2.6"><title>444 ms at 18 Dec 10:30 UTC</title></circle>
+<circle class="dot" cx="689.3" cy="117.8" r="2.6"><title>646 ms at 18 Dec 11:00 UTC</title></circle>
+<circle class="dot" cx="691.5" cy="158.7" r="2.6"><title>377 ms at 18 Dec 11:30 UTC</title></circle>
+<circle class="dot" cx="693.7" cy="147.4" r="2.6"><title>451 ms at 18 Dec 12:00 UTC</title></circle>
+<circle class="dot" cx="695.9" cy="147.4" r="2.6"><title>451 ms at 18 Dec 12:30 UTC</title></circle>
+<circle class="dot" cx="698.1" cy="161.7" r="2.6"><title>357 ms at 18 Dec 13:00 UTC</title></circle>
+<circle class="dot" cx="700.4" cy="158.8" r="2.6"><title>376 ms at 18 Dec 13:30 UTC</title></circle>
+<circle class="dot" cx="702.6" cy="156.3" r="2.6"><title>393 ms at 18 Dec 14:00 UTC</title></circle>
+<circle class="dot" cx="704.8" cy="117.4" r="2.6"><title>649 ms at 18 Dec 14:30 UTC</title></circle>
+<circle class="dot" cx="705.4" cy="159.2" r="2.6"><title>374 ms at 18 Dec 14:38 UTC</title></circle>
+<circle class="dot" cx="707.0" cy="154.3" r="2.6"><title>406 ms at 18 Dec 15:00 UTC</title></circle>
+<circle class="dot" cx="709.2" cy="145.3" r="2.6"><title>465 ms at 18 Dec 15:30 UTC</title></circle>
+<circle class="dot" cx="711.4" cy="161.4" r="2.6"><title>359 ms at 18 Dec 16:00 UTC</title></circle>
+<circle class="dot" cx="713.6" cy="145.8" r="2.6"><title>462 ms at 18 Dec 16:30 UTC</title></circle>
+<circle class="dot" cx="715.9" cy="147.8" r="2.6"><title>449 ms at 18 Dec 17:00 UTC</title></circle>
+<circle class="dot" cx="718.1" cy="161.1" r="2.6"><title>361 ms at 18 Dec 17:30 UTC</title></circle>
+<circle class="dot" cx="720.3" cy="147.6" r="2.6"><title>450 ms at 18 Dec 18:00 UTC</title></circle>
+<circle class="dot" cx="722.5" cy="162.3" r="2.6"><title>353 ms at 18 Dec 18:30 UTC</title></circle>
+<circle class="dot" cx="724.7" cy="147.1" r="2.6"><title>453 ms at 18 Dec 19:00 UTC</title></circle>
+<circle class="dot" cx="726.7" cy="136.8" r="2.6"><title>521 ms at 18 Dec 19:28 UTC</title></circle>
+<circle class="dot" cx="726.9" cy="162.3" r="2.6"><title>353 ms at 18 Dec 19:30 UTC</title></circle>
+<circle class="dot" cx="729.1" cy="145.0" r="2.6"><title>467 ms at 18 Dec 20:00 UTC</title></circle>
+<circle class="dot" cx="731.4" cy="136.4" r="2.6"><title>524 ms at 18 Dec 20:30 UTC</title></circle>
+<circle class="dot" cx="733.6" cy="158.1" r="2.6"><title>381 ms at 18 Dec 21:00 UTC</title></circle>
+<circle class="dot" cx="735.8" cy="137.0" r="2.6"><title>520 ms at 18 Dec 21:30 UTC</title></circle>
+<circle class="dot" cx="738.0" cy="157.3" r="2.6"><title>386 ms at 18 Dec 22:00 UTC</title></circle>
+<circle class="dot" cx="740.2" cy="159.0" r="2.6"><title>375 ms at 18 Dec 22:30 UTC</title></circle>
+<circle class="dot" cx="742.3" cy="146.2" r="2.6"><title>459 ms at 18 Dec 22:59 UTC</title></circle>
+<circle class="dot" cx="742.4" cy="160.8" r="2.6"><title>363 ms at 18 Dec 23:00 UTC</title></circle>
+<circle class="dot" cx="744.6" cy="158.1" r="2.6"><title>381 ms at 18 Dec 23:30 UTC</title></circle>
+<circle class="dot" cx="746.9" cy="160.5" r="2.6"><title>365 ms at 19 Dec 00:00 UTC</title></circle>
+<circle class="dot" cx="749.1" cy="136.2" r="2.6"><title>525 ms at 19 Dec 00:30 UTC</title></circle>
+<circle class="dot" cx="751.3" cy="162.5" r="2.6"><title>352 ms at 19 Dec 01:00 UTC</title></circle>
+<circle class="dot" cx="753.5" cy="156.4" r="2.6"><title>392 ms at 19 Dec 01:30 UTC</title></circle>
+<circle class="dot" cx="755.5" cy="159.5" r="2.6"><title>372 ms at 19 Dec 01:57 UTC</title></circle>
+<circle class="dot" cx="755.7" cy="160.7" r="2.6"><title>364 ms at 19 Dec 02:00 UTC</title></circle>
+<circle class="dot" cx="757.9" cy="154.4" r="2.6"><title>405 ms at 19 Dec 02:30 UTC</title></circle>
+<circle class="dot" cx="760.1" cy="151.1" r="2.6"><title>427 ms at 19 Dec 03:00 UTC</title></circle>
+<circle class="dot" cx="762.3" cy="157.9" r="2.6"><title>382 ms at 19 Dec 03:30 UTC</title></circle>
+<circle class="dot" cx="764.6" cy="154.9" r="2.6"><title>402 ms at 19 Dec 04:00 UTC</title></circle>
+<circle class="dot" cx="766.8" cy="161.0" r="2.6"><title>362 ms at 19 Dec 04:30 UTC</title></circle>
+<circle class="dot" cx="769.0" cy="155.7" r="2.6"><title>397 ms at 19 Dec 05:00 UTC</title></circle>
+<circle class="dot" cx="771.2" cy="142.6" r="2.6"><title>483 ms at 19 Dec 05:30 UTC</title></circle>
+<circle class="dot" cx="773.4" cy="134.2" r="2.6"><title>538 ms at 19 Dec 06:00 UTC</title></circle>
+<circle class="dot" cx="775.7" cy="134.8" r="2.6"><title>534 ms at 19 Dec 06:30 UTC</title></circle>
+<circle class="dot" cx="777.9" cy="162.8" r="2.6"><title>350 ms at 19 Dec 07:00 UTC</title></circle>
+<circle class="dot" cx="780.1" cy="134.2" r="2.6"><title>538 ms at 19 Dec 07:30 UTC</title></circle>
+<circle class="dot" cx="780.4" cy="154.7" r="2.6"><title>403 ms at 19 Dec 07:35 UTC</title></circle>
+<circle class="dot" cx="782.3" cy="145.8" r="2.6"><title>462 ms at 19 Dec 08:00 UTC</title></circle>
+<circle class="dot" cx="784.5" cy="155.0" r="2.6"><title>401 ms at 19 Dec 08:30 UTC</title></circle>
+<circle class="dot" cx="786.7" cy="150.2" r="2.6"><title>433 ms at 19 Dec 09:00 UTC</title></circle>
+<circle class="dot" cx="788.9" cy="156.3" r="2.6"><title>393 ms at 19 Dec 09:30 UTC</title></circle>
+<circle class="dot" cx="791.2" cy="130.4" r="2.6"><title>563 ms at 19 Dec 10:00 UTC</title></circle>
+<circle class="dot" cx="793.4" cy="161.7" r="2.6"><title>357 ms at 19 Dec 10:30 UTC</title></circle>
+<circle class="dot" cx="795.6" cy="156.0" r="2.6"><title>395 ms at 19 Dec 11:00 UTC</title></circle>
+<circle class="dot" cx="797.8" cy="151.2" r="2.6"><title>426 ms at 19 Dec 11:30 UTC</title></circle>
+<circle class="dot" cx="800.0" cy="155.2" r="2.6"><title>400 ms at 19 Dec 12:00 UTC</title></circle>
+</svg>
