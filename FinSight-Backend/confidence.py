@@ -50,6 +50,10 @@ CONFIG = {
 
 GROUP_LABELS = {"price": "Price", "macro": "Macro", "news": "News",
                 "positioning": "Positioning", "sentiment": "Sentiment"}
+# Groups weighted above but with no data source at all (StockTwits refuses cloud servers).
+# Labelled "not available" instead of "missing"; the weight still lowers coverage, so
+# scores stay comparable until the January review decides on it.
+NO_SOURCE = {("gold", "sentiment")}
 
 
 class Evidence(BaseModel):
@@ -223,6 +227,10 @@ def score(evidence: list[Evidence], symbol: str, timeframe: str,
             breakdown.append(f"{GROUP_LABELS[g]} ({w:.0%}): {_word(groups[g])} - {reasons}")
             rows.append({"group": GROUP_LABELS[g], "weight": w, "value": round(groups[g], 3),
                          "label": _word(groups[g]), "detail": reasons})
+        elif (asset_class(symbol), g) in NO_SOURCE:
+            breakdown.append(f"{GROUP_LABELS[g]} ({w:.0%}): not available for {asset_class(symbol)} (no source yet)")
+            rows.append({"group": GROUP_LABELS[g], "weight": w, "value": None, "label": "not available",
+                         "detail": f"no {GROUP_LABELS[g].lower()} source for {asset_class(symbol)} yet"})
         else:
             breakdown.append(f"{GROUP_LABELS[g]} ({w:.0%}): missing")
             rows.append({"group": GROUP_LABELS[g], "weight": w, "value": None, "label": "missing", "detail": None})
