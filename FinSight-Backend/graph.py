@@ -38,6 +38,8 @@ from prompts import (
     WRITER_PROMPT,
 )
 from resolver import THRESHOLD_ATR
+
+TREND_ATR = 1.0  # a claim also fits if the last 20 bars moved that way by more than one ATR
 from state import AgentState, GuardrailDecision, NewsScores
 from tools import gather_evidence
 
@@ -196,20 +198,35 @@ def carry_timeframe(asset: str | None, timeframe: str | None, prev_asset: str | 
 
 def claim_note(claimed_move: str | None, price: dict | None, symbol: str, timeframe: str) -> str | None:
     """One code-written sentence that checks a move the trader stated as fact ("gold is crashing")
-    against the last bar, using the resolver's threshold (0.25 ATR). Never echoes their text."""
+    against the price. The claim fits if the last bar moved that way by more than the resolver's
+    threshold (0.25 ATR), or the last 20 bars by more than TREND_ATR, unless the other one clearly
+    moved the opposite way: then the data is mixed. Never echoes their text."""
     if claimed_move not in ("up", "down"):
         return None
     asset = ASSET_NAMES[symbol]
     said = f"Your message says {asset} is {'rising' if claimed_move == 'up' else 'falling'}."
     if not price or price.get("change_pct_last_bar") is None:
         return f"{said} FinSight couldn't check that: price data is unavailable right now, so treat it as unverified."
-    pct = price["change_pct_last_bar"]
-    moved = price["last_price"] * abs(pct) / 100 > THRESHOLD_ATR * price["atr14"]
+
+    def moved(pct, atrs, direction):  # moved more than `atrs` ATR in that direction
+        return (pct is not None and (pct > 0) == (direction == "up")
+                and price["last_price"] * abs(pct) / 100 > atrs * price["atr14"])
+
+    other = "down" if claimed_move == "up" else "up"
+    pct, pct20 = price["change_pct_last_bar"], price.get("change_pct_20_bars")
+    last_for, last_against = moved(pct, THRESHOLD_ATR, claimed_move), moved(pct, THRESHOLD_ATR, other)
+    trend_for, trend_against = moved(pct20, TREND_ATR, claimed_move), moved(pct20, TREND_ATR, other)
     change = f"{pct:+.1f}% over the last {timeframe} bar"
-    if moved and (pct > 0) == (claimed_move == "up"):
-        return f"{said} That fits the data ({change}), but the bias below still comes from all the evidence, not from your message."
+    keep = "but the bias below still comes from all the evidence, not from your message."
+    if (last_for and trend_against) or (trend_for and last_against):
+        return (f"{said} The data is mixed: {asset} moved {change} and {pct20:+.1f}% over the last 20 "
+                f"{timeframe} bars, so the bias below comes from all the evidence, not from your message.")
+    if last_for:
+        return f"{said} That fits the data ({change}), {keep}"
+    if trend_for:
+        return f"{said} That fits the recent move ({pct20:+.1f}% over the last 20 {timeframe} bars, {change}), {keep}"
     return f"{said} The data doesn't show that: {asset} moved {change}" + (
-        f" ({price['change_pct_20_bars']:+.1f}% over 20 bars)." if price.get("change_pct_20_bars") is not None else ".")
+        f" ({pct20:+.1f}% over 20 bars)." if pct20 is not None else ".")
 
 
 def _with_note(content: str, note: str | None) -> str:

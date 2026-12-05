@@ -42,7 +42,9 @@ same asset; a new asset without one makes the agent ask.
 
 The guardrail also sets `claimed_move` (up/down) when the trader states a move as fact ("gold is
 crashing"). `claim_note` then adds one code-written sentence after the header that checks it against
-the last bar with the resolver's 0.25 ATR rule, or says it couldn't be checked. It never echoes the
+the price: it fits if the last bar moved that way by more than 0.25 ATR (the resolver's rule) or the
+last 20 bars by more than 1 ATR (`TREND_ATR`); "mixed" if one backs it and the other clearly moved the
+other way; otherwise the data doesn't show it. Without price data it says it couldn't be checked. It never echoes the
 trader's text and is added after caching, so cached answers stay clean.
 
 ### Hard caps (`graph.py`)
