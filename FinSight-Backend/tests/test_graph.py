@@ -322,6 +322,34 @@ def test_claim_that_fits_the_data_says_so_but_keeps_the_engines_bias():
     assert "Bitcoin is rising" in note and "fits" in note and "bias below" in note
 
 
+def test_claim_backed_by_the_last_20_bars_is_not_called_wrong():
+    # real GC=F 1D on 5 Dec 2026: flat last day, -8% over 20 days; "gold is falling" is fair
+    gold = {"last_price": 3783.3, "atr14": 129.57, "trend": "mixed", "change_pct_last_bar": 0.33, "change_pct_20_bars": -8.03}
+    note = graph.claim_note("down", gold, "GC=F", "1D")
+    assert "doesn't show" not in note
+    assert "-8.0% over the last 20 1D bars" in note and "+0.3% over the last 1D bar" in note
+    assert "bias below" in note
+
+
+def test_20_bar_move_inside_one_atr_does_not_back_a_claim():
+    small = {**PRICE, "change_pct_last_bar": 0.0, "change_pct_20_bars": -0.5}   # 20 points < 1 ATR (40)
+    assert "doesn't show that" in graph.claim_note("down", small, "GC=F", "1D")
+
+
+def test_claim_against_both_the_last_bar_and_20_bars_is_contradicted():
+    note = graph.claim_note("down", PRICE, "GC=F", "1D")   # +0.5% last bar, +2.1% over 20
+    assert "doesn't show that" in note and "+2.1% over 20 bars" in note
+
+
+def test_last_bar_and_20_bars_pointing_opposite_ways_is_called_mixed():
+    # real GC=F 1H on 5 Dec 2026: last hour -0.73% (1.1 ATR), last 20 hours +0.67% (1.05 ATR)
+    gold = {"last_price": 3783.3, "atr14": 25.33, "trend": "up", "change_pct_last_bar": -0.73, "change_pct_20_bars": 0.67}
+    for claim in ("up", "down"):
+        note = graph.claim_note(claim, gold, "GC=F", "1H")
+        assert "mixed" in note and "fits" not in note and "doesn't show" not in note
+        assert "-0.7% over the last 1H bar" in note and "+0.7% over the last 20 1H bars" in note
+
+
 def test_no_claim_means_no_note():
     assert graph.claim_note(None, PRICE, "GC=F", "1D") is None
 
