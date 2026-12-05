@@ -1,7 +1,7 @@
 #!/bin/bash
 # Nightly: dumps the FinSight database and posts it to the Discord alerts channel.
 # Posts older than KEEP_DAYS are deleted. Any failure is reported to the same channel.
-# Cron: 0 4 * * * /home/finsight/FinSight/deploy/backup_to_discord.sh
+# Cron: 0 4 * * * /home/ubuntu/FinSight/deploy/backup_to_discord.sh
 set -uo pipefail
 
 KEEP_DAYS=30
