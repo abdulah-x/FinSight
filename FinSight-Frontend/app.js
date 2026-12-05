@@ -10,6 +10,7 @@ const TFS = ["1H", "4H", "1D", "1W"];
 const SOURCE_NAMES = { price_action: "price action", macro: "macro", calendar: "calendar", fear_greed: "fear & greed",
                        funding: "funding", news: "news", social: "social" };
 const REQUEST_TIMEOUT_MS = 60000;
+const MAX_CHARS = 500;  // the API refuses longer tasks (422); the page says so instead of cutting them
 // GC=F is the front COMEX futures contract, 10 min delayed; spot XAU/USD usually trades a little lower
 const GOLD_PRICE_NOTE = "Gold prices are COMEX futures (GC=F), delayed about 10 minutes; spot XAU/USD usually trades a little lower.";
 
@@ -478,12 +479,26 @@ function showIdle() {
   notice("No analysis yet", "Pick an asset and a timeframe, or type a task like “Gold daily bias”. The agent checks the request, gathers the evidence it needs, scores it and explains the result.");
 }
 
+// ---------- character count: visible near the limit, blocks sending above it ----------
+function updateCount() {
+  const input = $("task"), n = input.value.trim().length, over = n > MAX_CHARS;
+  const count = $("taskCount");
+  count.hidden = n <= MAX_CHARS - 100;
+  count.textContent = over ? `${n}/${MAX_CHARS} · too long, shorten it to run` : `${n}/${MAX_CHARS}`;
+  count.classList.toggle("over", over);
+  input.setAttribute("aria-invalid", String(over));
+  return over;
+}
+
 // ---------- start ----------
+$("task").addEventListener("input", updateCount);
 $("taskForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const input = $("task"), text = input.value.trim();
   if (!text || state.busy) return;
+  if (updateCount()) { input.focus(); return; }  // nothing is cut or sent: the trader shortens it
   input.value = "";
+  updateCount();
   if (state.pending) resume(text); else analyze(text);
 });
 window.addEventListener("resize", drawBg);

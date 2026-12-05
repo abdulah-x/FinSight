@@ -73,6 +73,8 @@ button { -webkit-tap-highlight-color: transparent }
 .task input { flex: 1; min-width: 0; font: 19px/1.4 var(--body); color: var(--ink); background: transparent; border: 0; padding: 10px 8px }
 .task input:focus { outline: none }
 .task input::placeholder { color: var(--muted) }
+.count { font: 11.5px var(--mono); color: var(--muted); white-space: nowrap }
+.count.over { color: var(--bear) }
 /* buttons: one primary (Run agent), one secondary style (chips, answers), one quiet (history rows).
    Every one has hover, press, keyboard focus and disabled states. */
 .run { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--body); letter-spacing: .01em;

@@ -46,7 +46,8 @@
 
     <section class="task" aria-label="Give the agent a task">
       <form id="taskForm">
-        <input type="text" id="task" maxlength="500" autocomplete="off" placeholder="Give the agent a task, e.g. “Gold daily bias” or “why is it bearish?”" aria-label="Task for the agent">
+        <input type="text" id="task" autocomplete="off" placeholder="Give the agent a task, e.g. “Gold daily bias” or “why is it bearish?”" aria-label="Task for the agent" aria-describedby="taskCount">
+        <span class="count" id="taskCount" aria-live="polite" hidden></span>
         <button class="run" id="runBtn" type="submit">
           <span id="runLabel">Run agent</span>
           <svg class="run-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
