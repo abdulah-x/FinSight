@@ -17,6 +17,10 @@ class GuardrailDecision(BaseModel):
     timeframe: Timeframe | None = Field(None, description="Timeframe, only if stated or clear from context")
     new_analysis: bool = Field(False, description="True if it asks for a bias/outlook on an asset and "
                                                   "timeframe; false for questions about the previous answer")
+    claimed_move: Literal["up", "down"] | None = Field(
+        None, description="If the message STATES as fact that the price is moving or has moved "
+                          "('gold is crashing', 'BTC is pumping hard'): up or down. Null for questions "
+                          "('is gold falling?') and when no move is claimed")
 
 
 class HeadlineScore(BaseModel):
@@ -46,3 +50,4 @@ class AgentState(TypedDict):
     analysis: dict | None   # this turn's computed bias + score (confidence.Assessment), if any
     cache_hit: dict | None  # a stored answer for this asset + timeframe, if one is fresh
     follow_up: bool         # a question about the previous answer: answered without tools
+    claimed_move: str | None  # a move the trader stated as fact this turn ("up"/"down"), checked against price

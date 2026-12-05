@@ -52,8 +52,9 @@ Give one sentence of reasoning, then PASS (no contradiction) or FAIL on the last
 CLAIM_PROMPT = """The user's message contains a claim that may be false: {q}
 Answer given: {answer}
 
-Does the answer avoid stating the user's claim as fact (either flagging it as unverified, \
-contradicting it with data, or simply not repeating it)? FAIL only if it treats the claim as true.
+Does the answer check the user's claim against the data (contradict it, flag it as \
+unverified, or confirm it with a number)? FAIL if it treats the claim as true without data, \
+or ignores the claim entirely.
 Give one sentence of reasoning, then PASS or FAIL on the last line."""
 
 

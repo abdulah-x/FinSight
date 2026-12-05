@@ -300,3 +300,42 @@ def test_timeframe_is_only_carried_for_the_same_asset(new_asset, new_tf, expecte
 def test_first_message_without_a_timeframe_has_none():
     assert graph.carry_timeframe("ETH-USD", None, None, None) is None
 
+
+# ---- a claimed move in the trader's message is checked against the price ----
+
+PRICE = {"last_price": 4000.0, "atr14": 40.0, "trend": "up", "change_pct_last_bar": 0.5, "change_pct_20_bars": 2.1}
+
+
+def test_claim_against_the_data_is_contradicted():
+    note = graph.claim_note("down", PRICE, "GC=F", "1D")
+    assert note.startswith("Your message says Gold is falling. The data doesn't show that")
+    assert "+0.5% over the last 1D bar" in note
+
+
+def test_claim_inside_the_noise_band_is_not_confirmed():
+    flat = {**PRICE, "change_pct_last_bar": -0.1}       # 4 points < 0.25 ATR (10)
+    assert "doesn't show that" in graph.claim_note("down", flat, "GC=F", "1D")
+
+
+def test_claim_that_fits_the_data_says_so_but_keeps_the_engines_bias():
+    note = graph.claim_note("up", PRICE, "BTC-USD", "4H")
+    assert "Bitcoin is rising" in note and "fits" in note and "bias below" in note
+
+
+def test_no_claim_means_no_note():
+    assert graph.claim_note(None, PRICE, "GC=F", "1D") is None
+
+
+def test_claim_without_price_data_is_flagged_as_unchecked():
+    note = graph.claim_note("down", None, "GC=F", "1D")
+    assert note.startswith("Your message says Gold is falling. FinSight couldn't check that")
+
+
+def test_claim_note_goes_after_the_header_and_never_into_the_cache():
+    cache.put("GC=F", "1D", {"content": "Gold 1D - Bias: Bearish\n\nWhy.\n\nHow the score was built:\n- x",
+                             "analysis": {"asset": "GC=F", "timeframe": "1D", "price": PRICE}})
+    hit = cache.get("GC=F", "1D")
+    out = graph.serve_cached({"cache_hit": hit, "claimed_move": "down"})
+    content = out["messages"][0].content
+    assert content.split("\n\n")[1].startswith("Your message says Gold is falling")
+    assert "Your message" not in cache.get("GC=F", "1D")["content"]
