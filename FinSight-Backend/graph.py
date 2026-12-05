@@ -37,6 +37,7 @@ from prompts import (
     SYSTEM_PROMPT,
     WRITER_PROMPT,
 )
+from resolver import THRESHOLD_ATR
 from state import AgentState, GuardrailDecision, NewsScores
 from tools import gather_evidence
 
@@ -193,11 +194,37 @@ def carry_timeframe(asset: str | None, timeframe: str | None, prev_asset: str | 
     return prev_timeframe
 
 
+def claim_note(claimed_move: str | None, price: dict | None, symbol: str, timeframe: str) -> str | None:
+    """One code-written sentence that checks a move the trader stated as fact ("gold is crashing")
+    against the last bar, using the resolver's threshold (0.25 ATR). Never echoes their text."""
+    if claimed_move not in ("up", "down"):
+        return None
+    asset = ASSET_NAMES[symbol]
+    said = f"Your message says {asset} is {'rising' if claimed_move == 'up' else 'falling'}."
+    if not price or price.get("change_pct_last_bar") is None:
+        return f"{said} FinSight couldn't check that: price data is unavailable right now, so treat it as unverified."
+    pct = price["change_pct_last_bar"]
+    moved = price["last_price"] * abs(pct) / 100 > THRESHOLD_ATR * price["atr14"]
+    change = f"{pct:+.1f}% over the last {timeframe} bar"
+    if moved and (pct > 0) == (claimed_move == "up"):
+        return f"{said} That fits the data ({change}), but the bias below still comes from all the evidence, not from your message."
+    return f"{said} The data doesn't show that: {asset} moved {change}" + (
+        f" ({price['change_pct_20_bars']:+.1f}% over 20 bars)." if price.get("change_pct_20_bars") is not None else ".")
+
+
+def _with_note(content: str, note: str | None) -> str:
+    """Put the claim check right after the header line, before the explanation."""
+    if not note:
+        return content
+    header, _, rest = content.partition("\n\n")
+    return f"{header}\n\n{note}\n\n{rest}" if rest else f"{content}\n\n{note}"
+
+
 def guardrail(state: AgentState) -> dict:
     """Fixed security check on every new message, before the agent spends any tokens.
     Also starts a fresh turn: the caps' counters reset here."""
     turn = {"tool_rounds": 0, "started_at": time.time(), "seen_calls": [], "stop_reason": None,
-            "analysis": None, "cache_hit": None, "follow_up": False}
+            "analysis": None, "cache_hit": None, "follow_up": False, "claimed_move": None}
     query = state["messages"][-1].content
     if len(query) > MAX_QUERY_CHARS:
         return {**turn, "guardrail_result": "too_long"}
@@ -214,13 +241,15 @@ def guardrail(state: AgentState) -> dict:
     # evidence for it (a new score, ~4K tokens), so on these turns it gets no tools at all.
     follow_up = not decision.new_analysis and any(isinstance(m, AIMessage) for m in state["messages"])
     return {**turn, "guardrail_result": decision.category, "asset": asset, "timeframe": timeframe,
-            "cache_hit": cache.get(asset, timeframe) if fresh_request else None, "follow_up": follow_up}
+            "cache_hit": cache.get(asset, timeframe) if fresh_request else None, "follow_up": follow_up,
+            "claimed_move": decision.claimed_move}
 
 
 def serve_cached(state: AgentState) -> dict:
     """Same asset + timeframe answered recently: reuse it (0 tokens, consistent answer)."""
-    hit = state["cache_hit"]
-    return {"messages": [AIMessage(content=hit["content"])], "analysis": hit["analysis"]}
+    hit, a = state["cache_hit"], state["cache_hit"]["analysis"]
+    note = claim_note(state.get("claimed_move"), a.get("price"), a["asset"], a["timeframe"])
+    return {"messages": [AIMessage(content=_with_note(hit["content"], note))], "analysis": a}
 
 
 def refusal(state: AgentState) -> dict:
@@ -360,7 +389,8 @@ def finalize(state: AgentState) -> dict:
     answer = _write_answer(assessment, symbol, timeframe, results)
     if not last.tool_calls:
         answer.id = last.id  # same id: replaces the agent's "READY" message instead of adding one
-    cache.put(symbol, timeframe, {"content": answer.content, "analysis": analysis})
+    cache.put(symbol, timeframe, {"content": answer.content, "analysis": analysis})  # cached without the claim note
+    answer.content = _with_note(answer.content, claim_note(state.get("claimed_move"), analysis["price"], symbol, timeframe))
     return {**update, "messages": skipped + [answer], "analysis": analysis}
 
 
@@ -372,7 +402,7 @@ def analyse(results: dict, symbol: str, timeframe: str) -> tuple[Assessment, dic
     analysis = {
         "asset": symbol, "timeframe": timeframe, **assessment.model_dump(),
         # what Stage 7 grades against: where price was, and how big a typical move is
-        "price": {k: pa[k] for k in ("last_price", "atr14", "trend")} if pa and "error" not in pa else None,
+        "price": {k: pa.get(k) for k in ("last_price", "atr14", "trend", "change_pct_last_bar", "change_pct_20_bars")} if pa and "error" not in pa else None,
     }
     return assessment, analysis
 

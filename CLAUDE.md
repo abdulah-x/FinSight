@@ -37,7 +37,13 @@ guardrail (gpt-oss-20b, structured output)
 `gather_evidence` is a single tool that fetches its sources in parallel, because gpt-oss on Groq
 makes one tool call per turn. `ask_user` calls `interrupt()` when the timeframe is unknown; the client
 resumes on the same `thread_id`. Follow-up turns (`follow_up`) use the model **without tools**, so
-"why?" can't trigger a new evidence run.
+"why?" can't trigger a new evidence run. A timeframe carries over to the next turn only for the
+same asset; a new asset without one makes the agent ask.
+
+The guardrail also sets `claimed_move` (up/down) when the trader states a move as fact ("gold is
+crashing"). `claim_note` then adds one code-written sentence after the header that checks it against
+the last bar with the resolver's 0.25 ATR rule, or says it couldn't be checked. It never echoes the
+trader's text and is added after caching, so cached answers stay clean.
 
 ### Hard caps (`graph.py`)
 | Cap | Value |
