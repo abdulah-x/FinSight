@@ -16,7 +16,10 @@ say() { curl -s -m 15 -H 'Content-Type: application/json' -d "{\"username\":\"Fi
 FILE=/tmp/finsight-$(date -u +%Y-%m-%d).sql.gz
 trap 'rm -f "$FILE"' EXIT
 
-if ! docker exec finsight-postgres pg_dump -U finsight -d finsight --clean --if-exists --no-owner | gzip > "$FILE"; then
+# Conversations (checkpoint* tables) are left out: they are deleted after 7 idle days anyway, and one
+# long chat reached 56 MB on 2 Dec 2026 and pushed the file over Discord's limit. Their tables are kept, empty.
+if ! docker exec finsight-postgres pg_dump -U finsight -d finsight --clean --if-exists --no-owner \
+     --exclude-table-data='checkpoint*' | gzip > "$FILE"; then
   say "**FinSight backup failed**: could not dump the database."; exit 1
 fi
 SIZE=$(stat -c %s "$FILE")
