@@ -10,6 +10,8 @@ const TFS = ["1H", "4H", "1D", "1W"];
 const SOURCE_NAMES = { price_action: "price action", macro: "macro", calendar: "calendar", fear_greed: "fear & greed",
                        funding: "funding", news: "news", social: "social" };
 const REQUEST_TIMEOUT_MS = 60000;
+// GC=F is the front COMEX futures contract, 10 min delayed; spot XAU/USD usually trades a little lower
+const GOLD_PRICE_NOTE = "Gold prices are COMEX futures (GC=F), delayed about 10 minutes; spot XAU/USD usually trades a little lower.";
 
 const state = { sessionId: null, pending: false, question: null, current: null, history: [], busy: false, asset: null, tf: null };
 const $ = (id) => document.getElementById(id);
@@ -66,12 +68,13 @@ function renderMarkets(data) {
     const name = assetName(q.symbol);
     if (q.error) return h("li", {}, h("div", { class: "mk-row off" }, h("span", { class: "mk-name" }, name), h("span", { class: "mk-err" }, "price unavailable")));
     const up = q.change_pct >= 0;
-    return h("li", {}, h("button", { type: "button", class: "mk-row", title: `Fill in a ${name} task`,
+    const futures = q.symbol === "GC=F";
+    return h("li", {}, h("button", { type: "button", class: "mk-row", title: `Fill in a ${name} task` + (futures ? `. ${GOLD_PRICE_NOTE}` : ""),
       onclick: () => {
         state.asset = q.symbol; state.tf = state.tf || "4H"; renderPicks();
         $("task").value = `${name} ${state.tf} bias`; $("task").focus();
       } },
-      h("span", { class: "mk-name" }, name, PICKS[q.symbol] !== name && h("small", {}, PICKS[q.symbol])),
+      h("span", { class: "mk-name" }, name, PICKS[q.symbol] !== name && h("small", {}, PICKS[q.symbol]), futures && h("small", {}, "futures")),
       q.spark.length > 1 ? sparkline(q.spark, up) : h("span"),
       h("span", { class: "mk-price" }, fmtPrice(q.last),
         h("small", { class: up ? "up" : "down" }, `${up ? "▲" : "▼"} ${Math.abs(q.change_pct).toFixed(2)}%`))));
@@ -210,7 +213,8 @@ function biasCard(run, reveal = false) {
           return row;
         }))),
     run.qa.map((x) => h("div", { class: "qa" }, h("div", { class: "q" }, x.q), h("div", { class: "a" }, blocks(x.a)))),
-    h("div", { class: "foot" }, "The evidence score shows how strongly the evidence agrees; it is not a probability, and in live testing it doesn't yet predict which calls are right. Not financial advice. Do your own research."));
+    h("div", { class: "foot" }, "The evidence score shows how strongly the evidence agrees; it is not a probability, and in live testing it doesn't yet predict which calls are right. Not financial advice. Do your own research."
+      + (a.asset === "GC=F" ? ` ${GOLD_PRICE_NOTE}` : "")));
 }
 
 function notice(title, text, kind = "") {

@@ -78,7 +78,9 @@ yfinance (price, DXY, US10Y, VIX, S&P 500), Forex Factory calendar, alternative.
 Binance funding, Tavily news with Google News RSS fallback, CoinGecko community votes (crypto only;
 StockTwits refuses cloud servers, so gold has no sentiment source; `NO_SOURCE` in `confidence.py` labels
 it "not available" instead of "missing", and its 5% weight stays until the January review). Binance rejects US IPs, so
-**never host in a US region**.
+**never host in a US region**. Gold is `GC=F`, the front COMEX futures contract, about 10 minutes
+delayed; it trades a little above spot XAU/USD, and Yahoo has no spot quote. The site labels it as
+futures (markets strip and gold bias cards); switching sources would break the forward-test series.
 
 ## API
 | Endpoint | Purpose |
