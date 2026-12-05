@@ -182,6 +182,17 @@ def _parse_timeframe(text: str) -> str | None:
     return match.group(1).upper() if match else None
 
 
+def carry_timeframe(asset: str | None, timeframe: str | None, prev_asset: str | None, prev_timeframe: str | None) -> str | None:
+    """The timeframe for this turn. A stated one wins; otherwise the previous one is reused only
+    for the same asset ("why?", "again"). A new asset without one ("what's the bias on Ethereum?"
+    after BTC 1D) gets None, so the agent asks instead of silently reusing 1D."""
+    if timeframe:
+        return timeframe
+    if asset and prev_asset and asset != prev_asset:
+        return None
+    return prev_timeframe
+
+
 def guardrail(state: AgentState) -> dict:
     """Fixed security check on every new message, before the agent spends any tokens.
     Also starts a fresh turn: the caps' counters reset here."""
@@ -197,7 +208,7 @@ def guardrail(state: AgentState) -> dict:
         log.error("guardrail LLM call failed, request refused: %s", e)
         return {**turn, "guardrail_result": "error"}
     asset = decision.asset or state.get("asset")
-    timeframe = decision.timeframe or state.get("timeframe")
+    timeframe = carry_timeframe(decision.asset, decision.timeframe, state.get("asset"), state.get("timeframe"))
     fresh_request = decision.category == "ok" and decision.new_analysis and asset and timeframe
     # "why?" after an answer: explain that answer. Live tests caught the agent re-gathering
     # evidence for it (a new score, ~4K tokens), so on these turns it gets no tools at all.

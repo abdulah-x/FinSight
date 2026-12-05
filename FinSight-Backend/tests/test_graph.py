@@ -282,3 +282,21 @@ def test_live_slow_tool_times_out_without_blocking(monkeypatch):
     out = graph.tool_executor(state(asks(("gather_evidence", real))))
     assert "timed out" in out["messages"][0].content
     assert time.time() - start < 1
+
+
+# ---- timeframe carried from the previous turn ----
+
+@pytest.mark.parametrize("new_asset, new_tf, expected", [
+    ("ETH-USD", None, None),       # "what's the bias on Ethereum?" after BTC 1D: ask, don't reuse 1D
+    ("ETH-USD", "4H", "4H"),       # stated: use it
+    ("BTC-USD", None, "1D"),       # same asset again: keep it
+    (None, None, "1D"),            # "why?": keep it
+    (None, "4H", "4H"),            # "now 4H"
+])
+def test_timeframe_is_only_carried_for_the_same_asset(new_asset, new_tf, expected):
+    assert graph.carry_timeframe(new_asset, new_tf, "BTC-USD", "1D") == expected
+
+
+def test_first_message_without_a_timeframe_has_none():
+    assert graph.carry_timeframe("ETH-USD", None, None, None) is None
+
