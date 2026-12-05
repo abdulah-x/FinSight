@@ -76,7 +76,8 @@ strongly the evidence agrees; it is **not** a probability, and the UI must not p
 ### Data sources
 yfinance (price, DXY, US10Y, VIX, S&P 500), Forex Factory calendar, alternative.me Fear & Greed,
 Binance funding, Tavily news with Google News RSS fallback, CoinGecko community votes (crypto only;
-StockTwits refuses cloud servers, so gold has no sentiment source). Binance rejects US IPs, so
+StockTwits refuses cloud servers, so gold has no sentiment source; `NO_SOURCE` in `confidence.py` labels
+it "not available" instead of "missing", and its 5% weight stays until the January review). Binance rejects US IPs, so
 **never host in a US region**.
 
 ## API

@@ -255,3 +255,16 @@ def test_rows_carry_the_breakdown_as_data_for_the_frontend():
     assert rows["Macro"]["label"] == "weak bullish"
     assert rows["News"]["value"] is None and rows["News"]["label"] == "missing"
     assert [r["group"] for r in a.rows] == [line.split(" (")[0] for line in a.breakdown[:len(a.rows)]]
+
+
+def test_gold_sentiment_says_not_available_instead_of_missing():
+    a = score([ev("price", -1), ev("macro", -1), ev("news", -1)], "GC=F", "1D")
+    assert a.coverage == 0.95 and a.score == 95        # unchanged: the 5% weight stays until January
+    assert "Sentiment (5%): not available for gold (no source yet)" in a.breakdown
+    row = next(r for r in a.rows if r["group"] == "Sentiment")
+    assert row["value"] is None and row["label"] == "not available"
+
+
+def test_crypto_sentiment_still_says_missing_when_its_source_fails():
+    a = score([ev("price", -1)], "BTC-USD", "1D")
+    assert "Sentiment (15%): missing" in a.breakdown
