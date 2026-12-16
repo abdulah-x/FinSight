@@ -6,7 +6,7 @@ Ask which way Bitcoin, Ethereum or Gold is leaning, and get a clear answer with 
 
 Type something like "Gold 1D" or "what's the bias on Bitcoin this week?". FinSight goes and checks live prices, the US dollar and interest rates, upcoming economic news, crypto market mood and recent headlines. It then tells you whether the evidence leans **Bullish, Bearish or Neutral**, how strongly it agrees, and what would prove that view wrong.
 
-You can watch it work step by step, and ask follow-up questions like "why?".
+You can watch it work step by step, and ask follow-up questions like "why?". If your message says a market is crashing or surging, FinSight checks that against the actual price instead of taking your word for it.
 
 **FinSight gives a market view, not trade signals.** It will never tell you where to buy, sell or place a stop. Nothing here is financial advice.
 
@@ -17,13 +17,15 @@ You can watch it work step by step, and ask follow-up questions like "why?".
 - **Markets:** Bitcoin, Ethereum and Gold
 - **Timeframes:** 1 hour, 4 hours, 1 day and 1 week
 
+The gold price is the main COMEX gold futures contract, about 10 minutes delayed. It usually sits a little above the spot gold price you may see elsewhere.
+
 ## How good is it?
 
 FinSight grades its own past calls against what the price actually did, and we publish the result even when it isn't flattering.
 
 **See the live results: [139.185.33.97/results](http://139.185.33.97/results).** The page updates itself every 15 minutes and shows how often FinSight was right, next to simple rules such as "follow the recent trend" and "always say Bullish", broken down by market and timeframe.
 
-So far it's right a little under 40% of the time, **about as often as simply following the recent trend**, so it doesn't yet add anything a price chart can't tell you. Prices fell more often than they rose in these weeks and FinSight mostly said Bearish, so a different market could look very different. Please treat FinSight as a way to see the evidence in one place, not as a prediction you can rely on.
+After about 3,000 graded calls, it's right roughly 35% of the time. That's **slightly less often than simply following the recent trend**, so it doesn't yet add anything a price chart can't tell you. One encouraging sign: when FinSight says the evidence is strong, it's right more often (about 40% of the time) than when it says the evidence is weak (about 32%). Please treat FinSight as a way to see the evidence in one place, not as a prediction you can rely on.
 
 ## How it's checked
 
