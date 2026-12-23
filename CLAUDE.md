@@ -125,29 +125,30 @@ A call is correct if price moved more than 0.25 ATR in the predicted direction, 
 inside that band.
 
 ## Evaluation status
-`docker exec finsight-backend python eval/calibration_report.py` on 2026-12-11, 3,005 graded calls (dropped assets such as Solana are stored but not counted):
+`docker exec finsight-backend python eval/calibration_report.py` on 2026-12-23, 3,984 graded calls (dropped assets such as Solana are stored but not counted):
 
-| | Hit rate (2026-12-11, n=3,005) | 2026-11-24, n=1,456 |
-|---|---|---|
-| FinSight | 34.5% | 38.7% |
-| Follow the EMA trend | 35.2% | 38.7% |
-| Coin flip (bull/bear) | 36.5% | 35.9% |
-| Always Bullish | 32.8% | 29.1% |
-| Always Neutral | 27.0% | 28.3% |
-| High / Medium / Low bucket | 40.4% (n=109) / 38.4% (n=941) / 32.3% (n=1,955) | 39.4% / 41.7% / 36.6% |
+| | 2026-12-23, n=3,984 | 2026-12-11, n=3,005 | 2026-11-24, n=1,456 |
+|---|---|---|---|
+| FinSight | 34.1% | 34.5% | 38.7% |
+| Follow the EMA trend | 35.2% | 35.2% | 38.7% |
+| Coin flip (bull/bear) | 36.3% | 36.5% | 35.9% |
+| Always Bullish | 33.4% | 32.8% | 29.1% |
+| Always Neutral | 27.3% | 27.0% | 28.3% |
+| High / Medium / Low bucket | 38.8% (n=134) / 37.2% (n=1,218) / 32.4% (n=2,632) | 40.4% / 38.4% / 32.3% | 39.4% / 41.7% / 36.6% |
 
-FinSight now **trails** the trend baseline (1,036 vs 1,058 correct) and the coin flip; on 24 Nov it
-tied the trend. The score **now ranks accuracy** (High > Medium > Low), which it didn't on 24 Nov.
-Bearish calls carry the record (40.2%, n=1,533); Bullish (29.1%, n=488) and Neutral (28.2%, n=984)
-are weak, and Neutral is barely above always-Neutral, so the Neutral band (`|net| < 0.15`) is the
-first suspect. Always-Bullish rose from 29.1% to 32.8%, so the falling regime that flattered the
-Bearish-heavy record has eased. Since the CoinGecko switch (2026-11-09): 34.6% vs trend 35.3%
-(n=2,818).
+FinSight **trails** the trend baseline (1,359 vs 1,403 correct) and the coin flip, as it has since
+early December; on 24 Nov it tied the trend. The score **ranks accuracy** (High > Medium > Low),
+which it didn't on 24 Nov. Bearish calls carry the record (39.3%, n=1,901); Bullish (30.4%, n=741)
+and Neutral (28.8%, n=1,342) are weak, and Neutral is barely above always-Neutral, so the Neutral
+band (`|net| < 0.15`) is the first suspect. Always-Bullish rose from 29.1% (24 Nov) to 33.4%, so the
+falling regime that flattered the Bearish-heavy record has eased. Since the CoinGecko switch
+(2026-11-09): 34.2% vs trend 35.3% (n=3,797).
 
-By timeframe: 1H 2,271 calls, 4H 594, 1D 113, 1W 27. Most 1H/4H markets sit at 35-37% (ETH 1H
-30.1%). Gold 1D (48.8%, n=43) and ETH 1D (47.2%, n=36) look better but are small samples; every 1W
-market has fewer than 20 calls. Gold has no trades from Friday evening to Sunday evening UTC, so its
-calls due then are graded at Sunday's open. Weights stay untouched until the January results post.
+By timeframe: 1H 3,023 calls, 4H 783, 1D 145, 1W 33. The 1H/4H markets sit at 34-37% (ETH 1H
+30.9%). Gold 1D (49.0%, n=51) looks better but is a small sample, and ETH 1D fell back to 39.6%
+(n=48); every 1W market has fewer than 20 calls. Gold has no trades from Friday evening to Sunday
+evening UTC, so its calls due then are graded at Sunday's open. Weights stay untouched until the
+January results post.
 
 `eval/run_eval.py` checks trajectories on the golden set; the pass baseline is in `eval/baseline.txt`
 (90%). Last full run 2026-11-22 on the Oracle server: 12/12 passed. The December guardrail and
