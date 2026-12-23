@@ -25,7 +25,7 @@ FinSight grades its own past calls against what the price actually did, and we p
 
 **See the live results: [139.185.33.97/results](http://139.185.33.97/results).** The page updates itself every 15 minutes and shows how often FinSight was right, next to simple rules such as "follow the recent trend" and "always say Bullish", broken down by market and timeframe.
 
-After about 3,000 graded calls, it's right roughly 35% of the time. That's **slightly less often than simply following the recent trend**, so it doesn't yet add anything a price chart can't tell you. One encouraging sign: when FinSight says the evidence is strong, it's right more often (about 40% of the time) than when it says the evidence is weak (about 32%). Please treat FinSight as a way to see the evidence in one place, not as a prediction you can rely on.
+After about 4,000 graded calls, it's right roughly 34% of the time. That's **slightly less often than simply following the recent trend**, so it doesn't yet add anything a price chart can't tell you. One encouraging sign: when FinSight says the evidence is strong, it's right more often (about 39% of the time) than when it says the evidence is weak (about 32%). Please treat FinSight as a way to see the evidence in one place, not as a prediction you can rely on.
 
 ## How it's checked
 
