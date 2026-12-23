@@ -206,6 +206,26 @@ Site: http://localhost:8080 (`FRONTEND_PORT`). Optional: `LANGFUSE_*` for traces
 Never commit `.env` or `FinSight_Interview_Revision.pdf`. Only public market data goes to free-tier
 LLM providers.
 
+## Deployment
+Live at http://139.185.33.97 since 2026-11-20, on an Oracle Cloud **Always Free** Arm VM (1 OCPU,
+3 GB RAM, Ubuntu 24.04 aarch64) in UAE East (Dubai), which keeps Binance reachable. The code is at
+`~/FinSight` on the server, `FRONTEND_PORT=80`, `COLLECTOR_ENABLED=true`. SSH is key-only.
+
+- Deploy: `git pull` on `main`, then `docker compose up -d --build finsight-backend` (plus
+  `finsight-frontend` when the frontend changed). Check `/api/health` afterwards.
+- Stay inside Oracle's Always Free limits; never upgrade the account to Pay As You Go. A $1/month
+  budget alert guards against charges.
+- GitHub's own cron fires the uptime workflow irregularly, so an external cron-job.org job triggers
+  it (`workflow_dispatch`) every 30 minutes.
+
+## Status and next steps (2026-12-23)
+- Live and healthy; all December fixes deployed (timeframe carry, claim check, gold labels, the
+  500-character counter).
+- Before the January results post: run the full golden eval (see Evaluation status).
+- January: publish the results post, then tune weights for the first time, starting with the
+  Neutral band. Not before.
+- Parked idea: an "explain this move" feature on FinSight's own chart.
+
 ## Local files (not in git)
 | Path | What it is |
 |---|---|
