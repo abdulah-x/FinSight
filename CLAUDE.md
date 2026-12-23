@@ -83,6 +83,9 @@ it "not available" instead of "missing", and its 5% weight stays until the Janua
 **never host in a US region**. Gold is `GC=F`, the front COMEX futures contract, about 10 minutes
 delayed; it trades a little above spot XAU/USD, and Yahoo has no spot quote. The site labels it as
 futures (markets strip and gold bias cards); switching sources would break the forward-test series.
+Equibles was tested as an alternative in Dec 2026 and rejected: its XAU/USD is one exchange's
+perpetual contract (daily closes up to 2.3% from GC=F, history only from Aug 2026), it has no DXY,
+and its licence doesn't cover showing data on a public site below its Pro plan.
 
 ## API
 | Endpoint | Purpose |
@@ -105,6 +108,11 @@ per-client rate limits correct. Groq 429s return a "busy" response.
 | Conversations and paused questions | `PostgresSaver` (`MemorySaver` without `DATABASE_URL`) | Pruned after 7 idle days, 03:30 UTC |
 | Analysis cache | In process | 1H 10 min, 4H 30 min, 1D 2 h, 1W 12 h |
 | Current page session | Browser `localStorage`, `finsight.session.v1` | Until "New conversation" |
+
+Backups: `deploy/backup_to_discord.sh` runs from the server's crontab at 04:00 UTC. It gzips a
+`pg_dump` of the database and posts it to the Discord alerts channel, deleting posts older than 30
+days; failures are reported to the same channel. Conversation tables (`checkpoint*`) are dumped
+without data: one long chat reached 56 MB and pushed the file over Discord's 10 MB limit.
 
 ## Scheduled jobs (APScheduler in `main.py`, UTC)
 Resolver every 15 min; prune daily 03:30. With `COLLECTOR_ENABLED=true`: 1H at :05, 4H every 4 h at
@@ -139,7 +147,9 @@ market has fewer than 20 calls. Gold has no trades from Friday evening to Sunday
 calls due then are graded at Sunday's open. Weights stay untouched until the January results post.
 
 `eval/run_eval.py` checks trajectories on the golden set; the pass baseline is in `eval/baseline.txt`
-(90%). Last full run 2026-11-22 on the Oracle server: 12/12 passed.
+(90%). Last full run 2026-11-22 on the Oracle server: 12/12 passed. The December guardrail and
+claim-check changes were run live only on cases 5 and 10, so a full run is due before the January
+results post (`docker exec finsight-backend python eval/run_eval.py`, ~10 min, ~60-70K Groq tokens).
 
 ## Monitoring
 `.github/workflows/uptime.yml` runs on GitHub every 30 minutes: it reads `/api/health` on the live
@@ -149,13 +159,19 @@ workflows after 60 days without commits. ERROR logs also go to Discord (`alerts.
 the backend is running. Structured-output calls (guardrail, news scoring) retry once when Groq rejects
 a misnamed tool call (`tool_use_failed`).
 
+## Branches
+One branch: `main`. It is the public default branch on GitHub (README and CI badge) and the branch
+the server deploys from. `agent-rebuild`, used during the agent rebuild, was merged into `main` and
+deleted in Dec 2026. `uptime-data` only holds the uptime chart, which the uptime workflow
+force-pushes; never develop on it.
+
 ## Tests
 ```bash
-cd FinSight-Backend
+cd FinSight-Backend   # local venv: FinSight-Backend/.venv
 pytest            # offline: pure logic only, no mocks of external services
 pytest -m live    # real APIs and a separate finsight_test database
 ```
-CI (`.github/workflows/ci.yml`) runs the offline suite on every push to `main`/`agent-rebuild` and on
+CI (`.github/workflows/ci.yml`) runs the offline suite on every push to `main` and on
 pull requests, with placeholder `GROQ_API_KEY`/`TAVILY_API_KEY` (clients are built at import) and no
 secrets. There is no CD: deploys stay manual (`git pull` + `docker compose up -d --build
 finsight-backend` on the server, adding `finsight-frontend` when `FinSight-Frontend/` changed). Live tests are paced 65 s apart (`groq_budget`). Outages are simulated with real clients holding
