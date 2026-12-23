@@ -1,5 +1,8 @@
 # FinSight
 
+**Scope of this folder:** sessions opened here are about FinSight only. Work on other projects
+belongs in their own folders and sessions; don't bring it here, and don't add it to this file.
+
 ## What this is
 A hand-written ReAct agent that gives a **directional bias** (Bullish / Bearish / Neutral) with a
 computed evidence score for **BTC-USD, ETH-USD and GC=F (gold)** on **1H, 4H, 1D and 1W**. Built on
@@ -202,3 +205,16 @@ Site: http://localhost:8080 (`FRONTEND_PORT`). Optional: `LANGFUSE_*` for traces
 
 Never commit `.env` or `FinSight_Interview_Revision.pdf`. Only public market data goes to free-tier
 LLM providers.
+
+## Local files (not in git)
+| Path | What it is |
+|---|---|
+| `.env` | Keys and passwords |
+| `FinSight-Backend/.venv` | Python environment for tests and checks (includes Playwright) |
+| `FinSight-Backend/eval/last_run.json` | Per-case results of the last golden eval run (2026-11-22) |
+| `FinSight_Interview_Revision.pdf` | Interview revision notes |
+| `linkedin/` | FinSight 2.0 LinkedIn series: post HTML and scripts, the published PDFs and video in `out/`. `render_video.mjs` and `gen_sound.py` regenerate the video's frames and soundtrack, so those aren't kept |
+| `.claude/skills/`, `skills-lock.json` | Claude Code skills used here (diagram-design, hallmark, humanizer) |
+
+Render leftovers, check screenshots and Python caches were cleared out on 2026-12-23; don't keep
+new ones.
